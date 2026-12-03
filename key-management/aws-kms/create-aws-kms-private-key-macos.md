@@ -160,7 +160,7 @@ cd ~/Downloads
 
 * コマンドを実行して、「"nsuite-kmscli" は開いていません」というポップアップが表示された場合は「完了」をクリックし、下記のコマンドを実行した後、コマンドを再実行してください。（手順「**4. nsuite-kmscliのダウンロードと設定**」の④で実行済みの場合、このポップアップは表示されません。）
 
-![](<../../.gitbook/assets/Screen Shot 2022-03-11 at 16.43.08.png>)
+![](<../../.gitbook/assets/スクリーンショット 2026-12-03 10.58.00.png>)
 
 ```
 xattr -d com.apple.quarantine nsuite-kmscli
