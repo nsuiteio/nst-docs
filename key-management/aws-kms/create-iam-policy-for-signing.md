@@ -116,6 +116,10 @@ MFA を強制する Deny ポリシーを使う場合は、次を `NotAction` で
 * KMS の鍵ポリシー（ユーザーを直接許可していないか）
 
 {% hint style="info" %}
+これらは、[MFA の設定をツールで行う（kms-mfa）](kms-mfa-tool.md)の `check` でまとめて確かめられます。
+{% endhint %}
+
+{% hint style="info" %}
 N Wallet は MFA が効いているかを確かめるため、MFA なしの署名を試します（実際には署名しません）。MFA が効いていると CloudTrail に `kms:Sign` の `AccessDenied` が記録されるので、監視している場合は担当者に伝えてください。
 {% endhint %}
 

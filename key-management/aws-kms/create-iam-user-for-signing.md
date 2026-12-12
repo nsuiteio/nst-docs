@@ -10,6 +10,10 @@ IAMユーザーとは、AWS KMSで作成した秘密鍵にアクセスするた�
 署名実行権限を持つユーザーがAWS KMSで作成した秘密鍵をN Walletで使うには、まず該当するユーザーのIAMユーザーを作成し、次に前回作成したIAMポリシーに紐付け、最後に認証情報としてのAccess Key IDとAecret Access Keyを発行する必要があります。本記事では、その方法を説明します。
 {% endhint %}
 
+{% hint style="info" %}
+このページの手順1〜4と[IAMポリシーの作成](create-iam-policy-for-signing.md)は、AWS CloudShell でコマンドを1つ実行してまとめて行うこともできます（[MFA の設定をツールで行う（kms-mfa）](kms-mfa-tool.md)の `onboard`）。
+{% endhint %}
+
 ## 1. IAM ユーザーを作成する
 
 * 「Add users」をクリック
