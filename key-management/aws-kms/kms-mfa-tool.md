@@ -1,5 +1,5 @@
 ---
-description: 署名者の IAM ユーザーを MFA 必須で発行し、MFA なしで署名できる経路が残っていないかを確かめるツール（kms-mfa）の使い方です。
+description: 署名者の IAM ユーザーを MFA 必須で発行し、既に使っている署名者を MFA 必須に切り替え、MFA なしで署名できる経路が残っていないかを確かめるツール（kms-mfa）の使い方です。
 ---
 
 # MFA の設定をツールで行う（kms-mfa）
@@ -14,7 +14,8 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 | コマンド | できること |
 | --- | --- |
 | `onboard` | 署名者の IAM ユーザーを、KMS の署名に MFA を必須にした状態で発行する |
-| `extend-registration` | MFA 登録用ポリシーの期限を延ばす |
+| `allow-mfa-registration` | N Wallet を使う人が MFA を登録できるように、MFA 登録用ポリシーを期限付きで付ける |
+| `require-mfa` | 既に使っている署名者を、MFA なしでは署名できないようにする |
 | `check` | MFA なしで署名できる経路が残っていないかを確かめる（読み取り専用） |
 
 * AWS CloudShell で動きます。必要なのは Python 3.9 以上と AWS CLI v2 だけで、どちらも CloudShell に入っています。インストールは要りません
@@ -84,20 +85,24 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-
 * 既にアクセスキーがあるユーザーには、新しいアクセスキーを作りません。本人に渡したアクセスキーが分からない場合は、`aws iam delete-access-key` で削除してから実行し直してください。
 * 鍵の許可を外すときは、IAM コンソールで `NsuiteKmsSign` を編集してください（ツールでは外せません）。
 * 複数人で使う場合は、一人ずつ `onboard` するのがおすすめです（[複数人で N Wallet を使う場合](multiple-signers.md)）。
+* 既に MFA なしで署名できるユーザーに実行すると、`!` で始まる注意と `require-mfa` のコマンドが表示されます。`onboard` は許可を足すだけなので、これだけでは MFA は必須になりません（下記「5. 既に使っている署名者を MFA 必須に切り替える」）。
 {% endhint %}
 
 N Wallet を使う人は、期限内に [N Walletの初期設定](register-aws-kms-address-in-n-wallet.md)で、QR コードで MFA を登録します。
 
-## 3. MFA の登録期限を延ばす（extend-registration）
+## 3. MFA の登録を許可する（allow-mfa-registration）
 
-N Wallet を使う人から「MFA デバイスを登録する権限がありません。」と連絡があり、期限が切れていた場合に使います。MFA 登録用ポリシー `NsuiteMfaRegistration` の期限を、今から `--hours` 時間後にします（ポリシーが無ければ付けます）。
+N Wallet を使う人が QR コードで MFA を登録できるように、MFA 登録用ポリシー `NsuiteMfaRegistration` を、今から `--hours` 時間後までの期限付きで付けます（既にあれば期限を書き換えます）。次の場合に使います。
+
+* 既に使っている署名者を MFA 必須に切り替えるとき（下記「MFA なしで使っている署名者に MFA を付ける場合」の手順2）
+* N Wallet を使う人から「MFA デバイスを登録する権限がありません。」と連絡があり、`onboard` で付けた期限が切れていたとき
 
 ```bash
-python3 nsuite_kms_mfa.py extend-registration --user <ユーザー名> --hours 1
+python3 nsuite_kms_mfa.py allow-mfa-registration --user <ユーザー名> --hours 1
 ```
 
 {% hint style="info" %}
-そのユーザーに MFA デバイスが既にある場合は、期限を延ばしません。2台目以降は N Wallet の QR コードでは登録できないため、IAM コンソールで登録し、N Wallet では「ARN を入力」で設定します（[複数人で N Wallet を使う場合](multiple-signers.md)）。
+そのユーザーに MFA デバイスが既にある場合は、登録用ポリシーを付けません。2台目以降は N Wallet の QR コードでは登録できないため、IAM コンソールで登録し、N Wallet では「ARN を入力」で設定します（[複数人で N Wallet を使う場合](multiple-signers.md)）。
 {% endhint %}
 
 ## 4. MFA が効いているか確かめる（check）
@@ -130,10 +135,18 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
 
 | 注意の内容 | 対応 |
 | --- | --- |
-| KMS の鍵ポリシーで、MFA の条件なしに署名などを許可している | 鍵ポリシーの該当する文に MFA の条件を付けるか、文を外す |
-| そのユーザーに署名を許すグラントがある | グラントには MFA の条件を付けられないため、不要なら取り消す |
+| MFA なしで署名できる（表示された `require-mfa` のコマンドを含む） | N Wallet を使う人全員が MFA を設定した後に、表示された `require-mfa` を実行する（下記「5.」） |
+| KMS の鍵ポリシーで、MFA の条件なしに署名などを許可している | `require-mfa` で塞ぐか、鍵ポリシーの該当する文に MFA の条件を付けるか、文を外す |
+| そのユーザーに署名を許すグラントがある | `require-mfa` で塞ぐか、不要なら取り消す（グラントには MFA の条件を付けられない） |
 | 判定に使えていない条件キーがある | 表示された条件キー（`kms:ResourceAliases` など）を使っている IAM ポリシーの文に、MFA の条件が付いているかを IAM コンソールで確かめる |
 | MFA デバイスの登録が済んでいるのに、登録用ポリシーが期限内 | 表示された `aws iam delete-user-policy` のコマンドで外す（期限までは、アクセスキーだけで別の MFA デバイスを追加できるため） |
+
+次のように `-` で始まる行は注意ではありません。
+
+| 表示の内容 | 意味 |
+| --- | --- |
+| 鍵ポリシーやグラントの許可に「IAM の明示的な拒否が優先されるため、MFA なしでは使えません」と続く | `require-mfa` の拒否で塞がっています。そのままで問題ありません |
+| MFA ありの許可は鍵側（キーポリシー／グラント）にあります | MFA ありで署名できる許可が、IAM ポリシーではなく鍵ポリシーかグラントにあります。表の「MFA あり」は「拒否（暗黙）」と出ますが、問題ありません |
 
 終了コードは、問題が無ければ 0、それ以外は 1 です。最後の確認として、N Wallet を使う人の「N Cloud Key 管理」に「MFA なしで署名できます」の警告が出ていないことも確かめてください（[MFA 設定と「MFA なしで署名できます」の警告](n-wallet-mfa-settings.md)）。
 
@@ -141,19 +154,74 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
 `check` は、IAM 全般の権限昇格（自分のポリシーを書き換える、MFA の無いロールに切り替える、など）までは確かめません。署名者には、署名に必要なもの以外の IAM の権限を付けないでください。
 {% endhint %}
 
+## 5. 既に使っている署名者を MFA 必須に切り替える（require-mfa）
+
+N Wallet を使う人全員が MFA を設定した後に、MFA なしでは署名できないようにします。
+
+1. 適用する前と後の判定を確かめる（何も変更しません）
+
+   ```bash
+   python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-arn <KMS 鍵の ARN> --dry-run
+   ```
+2. 実行する（確認のプロンプトで `y` を入力します）
+
+   ```bash
+   python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-arn <KMS 鍵の ARN>
+   ```
+3. 1分ほど待ってから、`check` で確かめる
+
+表示の例（`--dry-run`）:
+
+```
+鍵: arn:aws:kms:ap-northeast-1:123456789012:key/...
+  操作                        長期キー        MFA なしのセッション  MFA あり（1時間以内）
+  kms:Sign          いま      許可          許可            許可
+                    適用後     拒否（明示）      拒否（明示）        許可
+  ...
+
+実行内容:（--dry-run のため変更しません）
+  + NsuiteRequireMfa（MFA が無い・1時間を超えた署名を拒否）を付ける
+```
+
+`require-mfa` は、そのユーザーにインラインポリシー `NsuiteRequireMfa` を付けます。MFA が無いとき（または MFA から1時間を超えたとき）に、指定した鍵での署名（`kms:Sign`）と、MFA を迂回できる操作（`kms:CreateGrant`・`kms:PutKeyPolicy`）を拒否します。
+
+* 今まで使っていた許可は書き換えません。拒否は、許可が IAM ポリシー・鍵ポリシー・グラントのどこにあっても優先されるため、許可を探して直す必要がありません
+* 公開鍵の取得（`kms:GetPublicKey`）は拒否しません。MFA を設定していない N Wallet でも、アドレスは表示されます
+* 拒否するのは指定した鍵だけです
+* MFA 登録用ポリシー `NsuiteMfaRegistration` が残っていれば、外します
+
+次の場合は、何も変更せずに止まります。
+
+| 止まる場合 | 対応 |
+| --- | --- |
+| ユーザーに MFA デバイスが無い（FIDO セキュリティキーだけの場合も含む） | `allow-mfa-registration` で登録を許可し、N Wallet を使う人に MFA を設定してもらってから実行し直す |
+| 適用すると、MFA ありでも署名できなくなる | 先に `onboard` で MFA 条件付きの許可を付ける |
+
+{% hint style="danger" %}
+ツールが確かめられるのは、AWS に MFA デバイスが登録されていることまでです。N Wallet で MFA を設定したかは確かめられません。同じアクセスキーを使うすべての PC・ブラウザの「N Cloud Key 管理」で、各鍵に「MFA 設定済み」と出ていることを確かめてから実行してください。設定していない N Wallet と、N Suite モバイルアプリ（MFA に未対応）では署名できなくなります。
+{% endhint %}
+
+{% hint style="info" %}
+元に戻すときは、実行後に表示される次のコマンドで `NsuiteRequireMfa` を外します。
+
+```bash
+aws iam delete-user-policy --user-name <ユーザー名> --policy-name NsuiteRequireMfa
+```
+{% endhint %}
+
 ## MFA なしで使っている署名者に MFA を付ける場合
 
 [MFA なしで使っている場合の MFA への切り替え](enable-mfa-for-existing-users.md)の順番で行います。ツールは次の手順で使えます。
 
-* 手順2（MFA 登録用ポリシーを付ける）: `extend-registration` で付けられます
-* 手順5（MFA の条件を付けた後の確認）: `check` で確かめます
+* 手順2（MFA 登録用ポリシーを付ける）: `allow-mfa-registration` で付けられます
+* 手順5（MFA なしで署名できないようにする）: `require-mfa` で行い、`check` で確かめます
 
 {% hint style="info" %}
 `check` が確かめる MFA 登録用ポリシーは、ツールが付ける `NsuiteMfaRegistration` だけです。[IAMユーザーの作成](create-iam-user-for-signing.md)の手順4で手作業で付けた `NWalletMfaRegistration` は確かめないため、MFA の登録が済んだら IAM コンソールで外してください。
 {% endhint %}
 
 {% hint style="danger" %}
-既に使っている署名者に `onboard` を実行すると、`NsuiteKmsSign` で MFA の条件付きの許可を足します。ただし、それまで使っていた MFA の条件が無い許可は残るため、MFA なしでも署名できる状態のままです。MFA の条件が無い許可は、N Wallet を使う人全員が MFA を設定した後に、IAM コンソールで外すか、条件を付けてください。
+既に使っている署名者に `onboard` を実行しても、MFA は必須になりません。`onboard` は MFA の条件付きの許可を足すだけで、それまで使っていた MFA の条件が無い許可は残るためです（実行すると注意が表示されます）。MFA を必須にするには `require-mfa` を使ってください。
 {% endhint %}
 
 ## 実行に必要な権限
@@ -161,5 +229,6 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
 | コマンド | 権限 |
 | --- | --- |
 | `check` | `iam:GetUser`、`iam:ListMFADevices`、`iam:GetUserPolicy`、`iam:SimulatePrincipalPolicy`、`kms:GetKeyPolicy`、`kms:ListGrants` |
-| `onboard` | `kms:DescribeKey`、`iam:GetUser`、`iam:CreateUser`、`iam:GetUserPolicy`、`iam:PutUserPolicy`、`iam:ListMFADevices`、`iam:ListAccessKeys`、`iam:CreateAccessKey` |
-| `extend-registration` | `iam:GetUser`、`iam:ListMFADevices`、`iam:PutUserPolicy` |
+| `onboard` | `kms:DescribeKey`、`iam:GetUser`、`iam:CreateUser`、`iam:GetUserPolicy`、`iam:PutUserPolicy`、`iam:ListMFADevices`、`iam:ListAccessKeys`、`iam:CreateAccessKey`。MFA なしで署名できる経路を調べるのに `iam:SimulatePrincipalPolicy`、`kms:GetKeyPolicy`、`kms:ListGrants`（無くても発行はできます） |
+| `allow-mfa-registration` | `iam:GetUser`、`iam:ListMFADevices`、`iam:PutUserPolicy` |
+| `require-mfa` | `kms:DescribeKey`、`iam:GetUser`、`iam:ListMFADevices`、`iam:GetUserPolicy`、`iam:PutUserPolicy`、`iam:DeleteUserPolicy`、`iam:SimulatePrincipalPolicy`、`kms:GetKeyPolicy`、`kms:ListGrants` |

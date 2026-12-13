@@ -14,12 +14,12 @@ MFA なしで AWS KMS の N Wallet を使っている組織の、インフラ担
 ## 手順
 
 1. **N Wallet を使う人**: N Wallet を最新版に更新する（[N Walletの手動アップデート](update-n-wallet.md)）
-2. **インフラ担当**: 各 IAM ユーザーに、期限付きの MFA 登録用ポリシーを付ける（[IAMユーザーの作成](create-iam-user-for-signing.md)の手順4、またはツールの [`extend-registration`](kms-mfa-tool.md)）
+2. **インフラ担当**: 各 IAM ユーザーに、期限付きの MFA 登録用ポリシーを付ける（[IAMユーザーの作成](create-iam-user-for-signing.md)の手順4、またはツールの [`allow-mfa-registration`](kms-mfa-tool.md)）
 3. **N Wallet を使う人**: 期限内に、「N Cloud Key 管理」→ 鍵のメニュー →「MFA 設定」で MFA を設定する（[MFA 設定](n-wallet-mfa-settings.md)）
    * 同じ IAM ユーザーを複数人で使っている場合、2人目以降は、インフラ担当が IAM コンソールで MFA デバイスを登録し、本人が「ARN を入力」で設定する（[複数人で N Wallet を使う場合](multiple-signers.md)）
    * ほかの PC・ブラウザでも同じ N Cloud Key を使っている場合は、そちらでも「ARN を入力」で同じ ARN を設定する
 4. **インフラ担当**: IAM コンソールで、各 IAM ユーザーの「Security credentials」に MFA デバイスが登録されたことを確認する
-5. **インフラ担当**: KMS の許可に MFA の条件を付け、MFA なしで署名できる経路が無いか確認する（[IAMポリシーの作成](create-iam-policy-for-signing.md)の手順9・10。確認はツールの [`check`](kms-mfa-tool.md) でも行えます）
+5. **インフラ担当**: MFA なしでは署名できないようにし、MFA なしで署名できる経路が無いか確認する（ツールの [`require-mfa`](kms-mfa-tool.md) と `check`。手作業で行う場合は[IAMポリシーの作成](create-iam-policy-for-signing.md)の手順9・10）
    * 先に、N Wallet を使う人に、N Suite モバイルアプリで同じ IAM ユーザーのアクセスキーを使っていないか確かめる（モバイルアプリは MFA に未対応）
 6. **N Wallet を使う人**: ブラウザを開き直し、認証アプリのコードを入力して署名できることを確認する（[MFA を設定した N Cloud Key で署名する](sign-with-mfa.md)）
 
