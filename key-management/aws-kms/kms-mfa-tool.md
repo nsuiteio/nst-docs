@@ -24,7 +24,10 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 
 ## 1. ツールを取得する
 
-1. AWS コンソールに IAM を管理できる権限でサインインし、CloudShell を開く
+1. AWS コンソールに IAM を管理できる権限でサインインし、画面上部の CloudShell のアイコンを押して開く
+
+   <figure><img src="../../.gitbook/assets/kms-mfa-01-open-cloudshell.png" alt="AWS コンソール上部の CloudShell のアイコン"><figcaption></figcaption></figure>
+
 2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-mfa-v<版>`）を選び、次を実行する
 
    ```bash
@@ -42,12 +45,17 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
    python3 nsuite_kms_mfa.py --version
    ```
 
+   <figure><img src="../../.gitbook/assets/kms-mfa-03-verify-sha256.png" alt="CloudShell で sha256sum と --version を実行した表示"><figcaption></figcaption></figure>
+
 {% hint style="danger" %}
 手順3の値が一致しない場合は、実行せずに中止し、N Suite のサポートに連絡してください。ファイルが差し替えられているおそれがあります。
 {% endhint %}
 
 {% hint style="info" %}
-* CloudShell からインターネットに出られない場合は、手元で取得したファイルを CloudShell の「アクション」→「ファイルのアップロード」で置いてください（その場合も手順3で確かめます）。
+* CloudShell からインターネットに出られない場合は、手元で取得したファイルを CloudShell の「アクション」→「ファイルのアップロード」で置いてください（その場合も手順3で確かめます）。アップロードしたファイルはホームディレクトリに置かれます。
+
+<figure><img src="../../.gitbook/assets/kms-mfa-02-upload-file.png" alt="CloudShell の「アクション」メニューの「ファイルのアップロード」"><figcaption></figcaption></figure>
+
 * CloudShell 以外で実行する場合は、`--profile <プロファイル名>` をサブコマンドの前に付けます（例: `python3 nsuite_kms_mfa.py --profile admin check ...`）。
 {% endhint %}
 
@@ -116,18 +124,18 @@ python3 nsuite_kms_mfa.py check --user <ユーザー名> --key-arn <KMS 鍵の A
 次の3つの場合に、署名などの操作が許可されるかを並べて表示します。
 
 * **長期キー**: アクセスキーだけで呼んだ場合
-* **MFA なしのセッション**: MFA なしで取得した一時認証情報で呼んだ場合
-* **MFA あり**: 認証アプリのコードで取得した一時認証情報（1時間以内）で呼んだ場合
+* **ＭＦＡなし**: MFA なしで取得した一時認証情報で呼んだ場合
+* **ＭＦＡあり**: 認証アプリのコードで取得した一時認証情報（1時間以内）で呼んだ場合
 
 表示の例（MFA が効いている場合）:
 
 ```
 鍵: arn:aws:kms:ap-northeast-1:123456789012:key/...
-  操作                長期キー        MFA なしのセッション  MFA あり（1時間以内）
-  kms:Sign          拒否（暗黙）      拒否（暗黙）        許可
-  kms:GetPublicKey  拒否（暗黙）      拒否（暗黙）        許可
-  kms:CreateGrant   拒否（暗黙）      拒否（暗黙）        拒否（暗黙）
-  kms:PutKeyPolicy  拒否（暗黙）      拒否（暗黙）        拒否（暗黙）
+                    長期キー　　  ＭＦＡなし　  ＭＦＡあり（1時間以内）
+  kms:Sign          拒否（暗黙）  拒否（暗黙）  許可
+  kms:GetPublicKey  拒否（暗黙）  拒否（暗黙）  許可
+  kms:CreateGrant   拒否（暗黙）  拒否（暗黙）  拒否（暗黙）
+  kms:PutKeyPolicy  拒否（暗黙）  拒否（暗黙）  拒否（暗黙）
   ✓ IAM: MFA なしは拒否、MFA ありは許可
 ```
 
@@ -163,20 +171,30 @@ N Wallet を使う人全員が MFA を設定した後に、MFA なしでは署�
    ```bash
    python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-arn <KMS 鍵の ARN> --dry-run
    ```
+
+   <figure><img src="../../.gitbook/assets/kms-mfa-04-require-mfa-dry-run.png" alt="require-mfa --dry-run の表示。いまと適用後の判定が並ぶ"><figcaption></figcaption></figure>
+
+   「適用後」の行で、長期キーと ＭＦＡなし の `kms:Sign` が「拒否（明示）」、ＭＦＡあり が「許可」になっていることを確かめます。
 2. 実行する（確認のプロンプトで `y` を入力します）
 
    ```bash
    python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-arn <KMS 鍵の ARN>
    ```
-3. 1分ほど待ってから、`check` で確かめる
+
+   <figure><img src="../../.gitbook/assets/kms-mfa-05-require-mfa-apply.png" alt="require-mfa を実行した表示。元に戻すコマンドと check のコマンドが出る"><figcaption></figcaption></figure>
+3. 1分ほど待ってから、表示された `check` のコマンドで確かめる
+
+IAM コンソールでは、IAM ユーザーの「許可」タブに `NsuiteRequireMfa` が表示されます。
+
+<figure><img src="../../.gitbook/assets/kms-mfa-06-iam-inline-policies.png" alt="IAM ユーザーの「許可」タブ。NsuiteRequireMfa がインラインポリシーとして並ぶ"><figcaption></figcaption></figure>
 
 表示の例（`--dry-run`）:
 
 ```
 鍵: arn:aws:kms:ap-northeast-1:123456789012:key/...
-  操作                        長期キー        MFA なしのセッション  MFA あり（1時間以内）
-  kms:Sign          いま      許可          許可            許可
-                    適用後     拒否（明示）      拒否（明示）        許可
+                    　　　  長期キー　　  ＭＦＡなし　  ＭＦＡあり（1時間以内）
+  kms:Sign          いま　  許可　　　　  許可　　　　  許可
+                    適用後  拒否（明示）  拒否（明示）  許可
   ...
 
 実行内容:（--dry-run のため変更しません）
@@ -196,6 +214,10 @@ N Wallet を使う人全員が MFA を設定した後に、MFA なしでは署�
 | --- | --- |
 | ユーザーに MFA デバイスが無い（FIDO セキュリティキーだけの場合も含む） | `allow-mfa-registration` で登録を許可し、N Wallet を使う人に MFA を設定してもらってから実行し直す |
 | 適用すると、MFA ありでも署名できなくなる | 先に `onboard` で MFA 条件付きの許可を付ける |
+
+AWS に MFA デバイスが登録されているかは、IAM コンソールで IAM ユーザーを開き、「セキュリティ認証情報」タブの「多要素認証 (MFA)」で確かめられます。タイプが「仮想」のデバイスがあれば、`require-mfa` を実行できます。
+
+<figure><img src="../../.gitbook/assets/kms-mfa-07-iam-mfa-device.png" alt="IAM ユーザーの「セキュリティ認証情報」タブの「多要素認証 (MFA)」。仮想 MFA デバイスが1台ある"><figcaption></figcaption></figure>
 
 {% hint style="danger" %}
 ツールが確かめられるのは、AWS に MFA デバイスが登録されていることまでです。N Wallet で MFA を設定したかは確かめられません。同じアクセスキーを使うすべての PC・ブラウザの「N Cloud Key 管理」で、各鍵に「MFA 設定済み」と出ていることを確かめてから実行してください。設定していない N Wallet と、N Suite モバイルアプリ（MFA に未対応）では署名できなくなります。
