@@ -34,25 +34,14 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
    TAG=kms-mfa-v1.0.0
    curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_mfa.py"
    ```
-3. 次を実行し、表示された値が[公開している SHA-256](https://github.com/nsuiteio/nsuite-aws-setup/blob/main/kms-mfa/README.md#公開している-sha-256)の表の、その版の値と一致することを確かめる
-
-   ```bash
-   sha256sum nsuite_kms_mfa.py
-   ```
-4. 次を実行し、版が表示されることを確かめる
+3. 次を実行し、版が表示されることを確かめる
 
    ```bash
    python3 nsuite_kms_mfa.py --version
    ```
 
-   <figure><img src="../../.gitbook/assets/kms-mfa-03-verify-sha256.png" alt="CloudShell で sha256sum と --version を実行した表示"><figcaption></figcaption></figure>
-
-{% hint style="danger" %}
-手順3の値が一致しない場合は、実行せずに中止し、N Suite のサポートに連絡してください。ファイルが差し替えられているおそれがあります。
-{% endhint %}
-
 {% hint style="info" %}
-* CloudShell からインターネットに出られない場合は、手元で取得したファイルを CloudShell の「アクション」→「ファイルのアップロード」で置いてください（その場合も手順3で確かめます）。アップロードしたファイルはホームディレクトリに置かれます。
+* CloudShell からインターネットに出られない場合は、手元で取得したファイルを CloudShell の「アクション」→「ファイルのアップロード」で置いてください。アップロードしたファイルはホームディレクトリに置かれます。
 
 <figure><img src="../../.gitbook/assets/kms-mfa-02-upload-file.png" alt="CloudShell の「アクション」メニューの「ファイルのアップロード」"><figcaption></figcaption></figure>
 
