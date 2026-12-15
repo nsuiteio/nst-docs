@@ -110,6 +110,8 @@ python3 nsuite_kms_mfa.py allow-mfa-registration --user <ユーザー名> --hour
 python3 nsuite_kms_mfa.py check --user <ユーザー名> --key-arn <KMS 鍵の ARN>
 ```
 
+`--key-arn` に指定した鍵だけを確かめます（複数指定できます）。N Wallet は使えるすべての鍵で MFA なしの署名を試して「MFA なしで署名できます」と警告するため、N Wallet で使う鍵はすべて指定してください。`require-mfa` の後は拒否がすべての鍵に掛かるので、指定した鍵の結果がほかの鍵にも当てはまります。
+
 次の3つの場合に、署名などの操作が許可されるかを並べて表示します。
 
 * **長期キー**: アクセスキーだけで呼んだ場合
@@ -187,15 +189,15 @@ IAM コンソールでは、IAM ユーザーの「許可」タブに `NsuiteRequ
   ...
 
 実行内容:（--dry-run のため変更しません）
-  + NsuiteRequireMfa（MFA が無い・1時間を超えた署名を拒否）を付ける
+  + NsuiteRequireMfa（MFA が無い・1時間を超えた署名を、すべての鍵で拒否）を付ける
 ```
 
-`require-mfa` は、そのユーザーにインラインポリシー `NsuiteRequireMfa` を付けます。MFA が無いとき（または MFA から1時間を超えたとき）に、指定した鍵での署名（`kms:Sign`）と、MFA を迂回できる操作（`kms:CreateGrant`・`kms:PutKeyPolicy`）を拒否します。
+`require-mfa` は、そのユーザーにインラインポリシー `NsuiteRequireMfa` を付けます。MFA が無いとき（または MFA から1時間を超えたとき）に、**すべての鍵**での署名（`kms:Sign`）と、MFA を迂回できる操作（`kms:CreateGrant`・`kms:PutKeyPolicy`）を拒否します。付けるポリシーは、[IAMポリシーの作成](create-iam-policy-for-signing.md)の「すでに MFA なしで N Wallet を使っている場合」で手作業で貼る JSON と同じです。`--key-arn` に指定した鍵は、適用前後の判定の表示と、適用すると署名できなくなる場合に止めるための確認に使います。
 
 * 今まで使っていた許可は書き換えません。拒否は、許可が IAM ポリシー・鍵ポリシー・グラントのどこにあっても優先されるため、許可を探して直す必要がありません
 * 公開鍵の取得（`kms:GetPublicKey`）は拒否しません。MFA を設定していない N Wallet でも、アドレスは表示されます
-* 拒否するのは指定した鍵だけです
-* MFA 登録用ポリシー `NsuiteMfaRegistration` が残っていれば、外します
+* 拒否はすべての鍵に掛かります。同じ IAM ユーザーで、N Wallet 以外の KMS の署名（N Suite モバイルアプリを含む）や、KMS のグラントの作成・鍵ポリシーの変更（暗号化した EBS ボリュームの作成など）も MFA なしではできなくなります。ほかの用途にも使っている IAM ユーザーは、先に分けてください
+* MFA 登録用ポリシー（`NsuiteMfaRegistration`、以前の手作業の手順で付けた `NWalletMfaRegistration`）が残っていれば、外します
 
 次の場合は、何も変更せずに止まります。
 
@@ -226,10 +228,6 @@ aws iam delete-user-policy --user-name <ユーザー名> --policy-name NsuiteReq
 
 * 手順2（MFA 登録用ポリシーを付ける）: `allow-mfa-registration` で付けられます
 * 手順5（MFA なしで署名できないようにする）: `require-mfa` で行い、`check` で確かめます
-
-{% hint style="info" %}
-`check` が確かめる MFA 登録用ポリシーは、ツールが付ける `NsuiteMfaRegistration` だけです。[IAMユーザーの作成](create-iam-user-for-signing.md)の手順4で手作業で付けた `NWalletMfaRegistration` は確かめないため、MFA の登録が済んだら IAM コンソールで外してください。
-{% endhint %}
 
 {% hint style="danger" %}
 既に使っている署名者に `onboard` を実行しても、MFA は必須になりません。`onboard` は MFA の条件付きの許可を足すだけで、それまで使っていた MFA の条件が無い許可は残るためです（実行すると注意が表示されます）。MFA を必須にするには `require-mfa` を使ってください。

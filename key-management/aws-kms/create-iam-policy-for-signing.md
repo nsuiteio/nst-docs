@@ -119,10 +119,50 @@ MFA を強制する Deny ポリシーを使う場合は、次を `NotAction` で
 これらは、[MFA の設定をツールで行う（kms-mfa）](kms-mfa-tool.md)の `check` でまとめて確かめられます。
 {% endhint %}
 
+見つかった許可を直せない場合（ほかの用途と共用のポリシー、AWS 管理ポリシー、鍵ポリシー、グラントなど）は、下の「すでに MFA なしで N Wallet を使っている場合」の `NsuiteRequireMfa` を付けてください。どこで許可していても、MFA なしの署名を拒否できます。
+
 {% hint style="info" %}
 N Wallet は MFA が効いているかを確かめるため、MFA なしの署名を試します（実際には署名しません）。MFA が効いていると CloudTrail に `kms:Sign` の `AccessDenied` が記録されるので、監視している場合は担当者に伝えてください。
 {% endhint %}
 
 ## すでに MFA なしで N Wallet を使っている場合
 
-[MFA なしで使っている場合の MFA への切り替え](enable-mfa-for-existing-users.md)の順番で、手順9・10を行ってください。
+[MFA なしで使っている場合の MFA への切り替え](enable-mfa-for-existing-users.md)の順番で行います。その手順5では、今までの許可を書き換えるかわりに、MFA なしの署名を拒否するポリシーを IAM ユーザーに付けます。[ツールの `require-mfa`](kms-mfa-tool.md) が付けるポリシーと同じものです。
+
+1. IAM ユーザーを開き、「Permissions」→「Add permissions」→「Create inline policy」をクリック
+2. 「JSON」に切り替え、中身をすべて消して次を貼り付ける
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "NsuiteDenyWithoutMfa",
+         "Effect": "Deny",
+         "Action": ["kms:Sign", "kms:CreateGrant", "kms:PutKeyPolicy"],
+         "Resource": "*",
+         "Condition": { "BoolIfExists": { "aws:MultiFactorAuthPresent": "false" } }
+       },
+       {
+         "Sid": "NsuiteDenyOldMfa",
+         "Effect": "Deny",
+         "Action": ["kms:Sign", "kms:CreateGrant", "kms:PutKeyPolicy"],
+         "Resource": "*",
+         "Condition": { "NumericGreaterThan": { "aws:MultiFactorAuthAge": "3600" } }
+       }
+     ]
+   }
+   ```
+3. ポリシー名に `NsuiteRequireMfa` を入力し、「Create policy」をクリック
+4. MFA 登録用ポリシー（`NsuiteMfaRegistration`、以前の手順で付けた場合は `NWalletMfaRegistration`）が残っていれば外す
+
+{% hint style="danger" %}
+このポリシーは、MFA が無いとき（または MFA から1時間を超えたとき）に、**すべての鍵**で署名（`kms:Sign`）と、MFA を迂回できる操作（`kms:CreateGrant`・`kms:PutKeyPolicy`）を拒否します。拒否は、許可が IAM ポリシー・鍵ポリシー・グラントのどこにあっても優先されます。そのため、同じ IAM ユーザーで次も MFA なしではできなくなります。
+
+* N Wallet 以外の KMS の署名（N Suite モバイルアプリを含む）。使っている場合は、先に IAM ユーザーを分けてください
+* KMS のグラントの作成と鍵ポリシーの変更（暗号化した EBS ボリュームの作成など、AWS のサービスが代わりにグラントを作る操作を含む）
+{% endhint %}
+
+{% hint style="info" %}
+公開鍵の取得（`kms:GetPublicKey`）は拒否しません。MFA を設定していない N Wallet でも、アドレスは表示されます。元に戻すときは、IAM ユーザーの「Permissions」で `NsuiteRequireMfa` を削除します。
+{% endhint %}
