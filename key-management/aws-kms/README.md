@@ -15,7 +15,7 @@ N Wallet に登録するアクセスキー（N Cloud Key）ごとに、任意で
 * 使える認証方式は、認証アプリ（Google Authenticator、Microsoft Authenticator、1Password など）の時刻ベースのコード（TOTP）だけです。物理キーやパスキーは使えません（AWS の仕様で、MFA で保護した API の利用は U2F セキュリティキーに対応していないため）。
 * 正しいコードを入力すると、その後およそ1時間はコードなしで署名できます。
 * MFA を設定しない N Cloud Key の動きは、これまでと変わりません。
-* MFA に対応しているのは N Wallet（Chrome 拡張）だけです。N Suite モバイルアプリは未対応のため、モバイルアプリで使う IAM ユーザーには、KMS の許可に MFA の条件を付けないでください。
+* MFA は、N Wallet（Chrome 拡張）と N Suite モバイルアプリ（v1.4.9 以降）で使えます。
 
 ### MFA の状態
 
