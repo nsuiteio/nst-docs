@@ -17,6 +17,16 @@ N Wallet に登録するアクセスキー（N Cloud Key）ごとに、任意で
 * MFA を設定しない N Cloud Key の動きは、これまでと変わりません。
 * MFA に対応しているのは N Wallet（Chrome 拡張）だけです。N Suite モバイルアプリは未対応のため、モバイルアプリで使う IAM ユーザーには、KMS の許可に MFA の条件を付けないでください。
 
+### MFA の状態
+
+MFA は、N Wallet を使う人の設定と、インフラ担当の AWS の設定がそろって初めて効きます。
+
+| 状態 | 「N Cloud Key 管理」の表示 | アクセスキーだけが漏れたとき | 次にやること |
+| --- | --- | --- | --- |
+| MFA を設定していない | 「MFA なしで署名できます」 | 署名される | N Wallet を使う人が[MFA 設定](n-wallet-mfa-settings.md)を行う |
+| N Wallet だけで設定した | 「MFA 設定済み」と「MFA なしで署名できます」 | 署名される | インフラ担当が MFA なしの署名を塞ぐ（[IAMポリシーの作成](create-iam-policy-for-signing.md)の手順9・10） |
+| AWS でも MFA を必須にした | 「MFA 設定済み」だけ | 署名されない | なし |
+
 {% hint style="warning" %}
 この MFA は、N Board へのログインに使う[二要素認証(2FA)](../../setup/admin/two-factor-authentication.md)とは別のものです。N Board の 2FA を有効にしていても、アクセスキーでの署名は保護されません。
 {% endhint %}
