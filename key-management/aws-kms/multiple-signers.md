@@ -52,3 +52,7 @@ QR コードは MFA の秘密情報です。対面で読み取ってもらうの
 {% hint style="info" %}
 誰の MFA デバイスで署名したかは、CloudTrail で確認できます。
 {% endhint %}
+
+## 人が抜けるとき
+
+[IAMユーザーの作成](create-iam-user-for-signing.md)の「アクセスキーを止める・作り直す」を行ってください。

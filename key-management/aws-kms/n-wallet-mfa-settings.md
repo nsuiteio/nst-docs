@@ -78,3 +78,24 @@ MFA なしで署名できる N Cloud Key があると、N Wallet は次の2か�
 {% hint style="info" %}
 N Wallet は、ホーム画面や「N Cloud Key 管理」を開いたときなどに、MFA なしでの署名が AWS に拒否されるかを確かめています（実際には署名しません）。インフラ担当が AWS の設定を直した後は、ブラウザを開き直すと、確かめ直した結果が表示されます。
 {% endhint %}
+
+## スマホを替えた・なくしたとき
+
+認証アプリのコードを新しいスマホに移せた場合（認証アプリの移行機能や、1Password などの同期）は、N Wallet では何もしなくて構いません。MFA デバイスの ARN は変わりません。
+
+移せない場合（スマホをなくした、移さずに初期化した）は、MFA デバイスを登録し直します。
+
+1. **N Wallet を使う人**: インフラ担当に連絡する
+2. **インフラ担当**: IAM コンソールで、その IAM ユーザーの「Security credentials」→「Multi-factor authentication (MFA)」から、使えなくなった MFA デバイスを選んで「Remove」をクリックする
+3. **インフラ担当**: 次のどちらかを行う
+   * その IAM ユーザーの MFA デバイスが0台になった: [期限付きの MFA 登録用ポリシー](create-iam-user-for-signing.md)を付け直す（ツールなら [`allow-mfa-registration`](kms-mfa-tool.md)）
+   * ほかの人の MFA デバイスが残っている: 「Assign MFA device」で新しいスマホを登録し、ARN を伝える（[複数人で N Wallet を使う場合](multiple-signers.md)）
+4. **N Wallet を使う人**: 「MFA 設定」で、手順3の1つ目なら「QR コードで登録」、2つ目なら「ARN を入力」で設定する。ほかの PC・ブラウザでも同じ N Cloud Key を使っている場合は、そちらでも「ARN を入力」で新しい ARN を設定する
+
+{% hint style="warning" %}
+AWS で MFA を必須にしている場合、手順2から手順4が終わるまでは署名できません。
+{% endhint %}
+
+{% hint style="info" %}
+スマホだけをなくした場合、アクセスキーが漏れていなければ、拾った人は署名できません。PC もなくした場合は、アクセスキーも止めてください（[IAMユーザーの作成](create-iam-user-for-signing.md)の「アクセスキーを止める・作り直す」）。
+{% endhint %}
