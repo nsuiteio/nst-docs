@@ -4,7 +4,7 @@ description: AWS KMS
 
 # AWS KMS
 
-AWS KMS で管理する秘密鍵を、N Wallet から使って署名できます。N Wallet には、署名の権限を持つ IAM ユーザーのアクセスキーを登録します。
+AWS KMS で管理する秘密鍵を、N Wallet（Chrome 拡張）や N Suite モバイルアプリから使って署名できます。アプリには、署名の権限を持つ IAM ユーザーのアクセスキーを登録します。
 
 ## MFA（多要素認証）
 
@@ -19,11 +19,11 @@ N Wallet に登録するアクセスキー（N Cloud Key）ごとに、任意で
 
 ### MFA の状態
 
-MFA は、N Wallet を使う人の設定と、インフラ担当の AWS の設定がそろって初めて効きます。
+MFA は、署名する人の設定と、インフラ担当の AWS の設定がそろって初めて効きます。
 
 | 状態 | 表示 | アクセスキーだけが漏れたとき | 次にやること |
 | --- | --- | --- | --- |
-| MFA を設定していない | 「MFA なしで署名できます」 | 署名される | N Wallet を使う人が[MFA 設定](n-wallet-mfa-settings.md)を行う |
+| MFA を設定していない | 「MFA なしで署名できます」 | 署名される | 署名する人が[MFA を設定する](n-wallet-mfa-settings.md)を行う |
 | N Wallet だけで設定した | 「MFA 設定済み」と「MFA なしで署名できます」 | 署名される | インフラ担当が MFA なしの署名を塞ぐ（[IAMポリシーの作成](create-iam-policy-for-signing.md)の手順9・10） |
 | AWS でも MFA を必須にした | 「MFA 設定済み」だけ | 署名されない | なし |
 
@@ -41,23 +41,23 @@ MFA は、N Wallet を使う人の設定と、インフラ担当の AWS の設�
 2. AWS KMS の秘密鍵の作成（[macOS](create-aws-kms-private-key-macos.md) / [Windows](create-aws-kms-private-key-windows.md)）
 3. [IAMポリシーの作成](create-iam-policy-for-signing.md)（MFA の条件を含む）
 4. [IAMユーザーの作成](create-iam-user-for-signing.md)（MFA 登録用のポリシーを含む）
-5. [複数人で N Wallet を使う場合](multiple-signers.md)
+5. [複数人で使う場合](multiple-signers.md)
 
 {% hint style="info" %}
 手順3・4は、AWS CloudShell でコマンドを実行してまとめて行うこともできます。設定した後に、MFA なしで署名できる経路が残っていないかも確かめられます（[MFA の設定をツールで行う（kms-mfa）](kms-mfa-tool.md)）。
 {% endhint %}
 
-### N Wallet を使う人
+### 署名する人
 
-1. [N Walletのインストール](install-n-wallet.md)
-2. [N Walletの初期設定（AWS KMSのアドレス登録）](register-aws-kms-address-in-n-wallet.md)
-3. [アドレスのN Walletへの追加方法](add-address-to-n-wallet.md)
-4. [MFA を設定した N Cloud Key で署名する](sign-with-mfa.md)
-5. [MFA 設定と「MFA なしで署名できます」の警告](n-wallet-mfa-settings.md)
-6. [別の PC・ブラウザ・モバイルアプリで使う](use-on-another-pc.md)
+1. [アプリを用意する](install-n-wallet.md)
+2. [アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)
+3. [アドレスを追加・更新する](add-address-to-n-wallet.md)
+4. [MFA のコードを入力して署名する](sign-with-mfa.md)
+5. [MFA を設定する](n-wallet-mfa-settings.md)
+6. [別の環境で使う](use-on-another-pc.md)
 
 {% hint style="info" %}
-N Suite モバイルアプリで使う場合は、2・4・5・6のページにある「モバイルアプリ」の節を見てください。
+各ページは、N Wallet（Chrome 拡張）と N Suite モバイルアプリをタブで切り替えて読めます。N Wallet の「N Cloud Key 管理」は、モバイルアプリでは「秘密鍵管理」の「その他」タブです。
 {% endhint %}
 
 {% hint style="info" %}

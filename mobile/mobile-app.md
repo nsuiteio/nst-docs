@@ -7,7 +7,7 @@
 {% hint style="info" %}
 アプリ版でできること\
 ・ワークフローでの申請の承認　　・各種署名（トランザクション・メッセージ）\
-・AWS KMS のアクセスキーでの署名（MFA に対応。[手順](../key-management/aws-kms/register-aws-kms-address-in-n-wallet.md)）\
+・AWS KMS のアクセスキーでの署名（MFA に対応。[アクセスキーを登録する](../key-management/aws-kms/register-aws-kms-address-in-n-wallet.md)）\
 \
 ■サポートOSバージョン（Apple製品）\
 iPhone：iOS 15.1以降\
