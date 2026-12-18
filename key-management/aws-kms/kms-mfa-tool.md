@@ -175,7 +175,7 @@ N Wallet を使う人全員が MFA を設定した後に、MFA なしでは署�
    <figure><img src="../../.gitbook/assets/kms-mfa-05-require-mfa-apply.png" alt="require-mfa を実行した表示。元に戻すコマンドと check のコマンドが出る"><figcaption></figcaption></figure>
 3. 1分ほど待ってから、表示された `check` のコマンドで確かめる
 
-IAM コンソールでは、IAM ユーザーの「許可」タブに `NsuiteRequireMfa` が表示されます。
+IAM コンソールでは、IAM ユーザーの「許可」（Permissions）タブに `NsuiteRequireMfa` が表示されます。
 
 <figure><img src="../../.gitbook/assets/kms-mfa-06-iam-inline-policies.png" alt="IAM ユーザーの「許可」タブ。NsuiteRequireMfa がインラインポリシーとして並ぶ"><figcaption></figcaption></figure>
 
@@ -206,7 +206,7 @@ IAM コンソールでは、IAM ユーザーの「許可」タブに `NsuiteRequ
 | ユーザーに MFA デバイスが無い（FIDO セキュリティキーだけの場合も含む） | `allow-mfa-registration` で登録を許可し、N Wallet を使う人に MFA を設定してもらってから実行し直す |
 | 適用すると、MFA ありでも署名できなくなる | 先に `onboard` で MFA 条件付きの許可を付ける |
 
-AWS に MFA デバイスが登録されているかは、IAM コンソールで IAM ユーザーを開き、「セキュリティ認証情報」タブの「多要素認証 (MFA)」で確かめられます。タイプが「仮想」のデバイスがあれば、`require-mfa` を実行できます。
+AWS に MFA デバイスが登録されているかは、IAM コンソールで IAM ユーザーを開き、「セキュリティ認証情報」（Security credentials）タブの「多要素認証 (MFA)」で確かめられます。タイプが「仮想」のデバイスがあれば、`require-mfa` を実行できます。
 
 <figure><img src="../../.gitbook/assets/kms-mfa-07-iam-mfa-device.png" alt="IAM ユーザーの「セキュリティ認証情報」タブの「多要素認証 (MFA)」。仮想 MFA デバイスが1台ある"><figcaption></figcaption></figure>
 

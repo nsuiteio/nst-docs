@@ -50,7 +50,7 @@ QR コードは MFA の秘密情報そのものです。アクセスキーやパ
 ## ARN を入力する
 
 1. 「ARN を入力」タブを開きます
-2. 「MFA デバイスの ARN」に、ARN（`arn:aws:iam::…:mfa/…`）を入力します。ARN は、IAM コンソールのユーザーの「セキュリティ認証情報」で確認できます（分からない場合は、インフラ担当に確認してください）
+2. 「MFA デバイスの ARN」に、ARN（`arn:aws:iam::…:mfa/…`）を入力します。ARN は、IAM コンソールのユーザーの「セキュリティ認証情報」（Security credentials）で確認できます（分からない場合は、インフラ担当に確認してください）
 3. 「MFA コード」に、認証アプリに表示されている6桁のコードを入力し、「保存」をクリックします
 
 <figure><img src="../../.gitbook/assets/n-wallet-mfa-settings-arn-tab.png" alt="MFA 設定の ARN を入力タブ" width="357"><figcaption><p>「ARN を入力」タブ（画像の ARN は例の値です）</p></figcaption></figure>
@@ -73,7 +73,7 @@ MFA なしで署名できる N Cloud Key があると、N Wallet は次の2か�
 | 「N Cloud Key 管理」の表示 | 理由 | 対応 |
 | --- | --- | --- |
 | 「MFA 設定済み」が無い | MFA を設定していません | 鍵のメニューの「MFA 設定」で MFA を設定してください（このページの手順） |
-| 「MFA 設定済み」がある | N Wallet では MFA を設定していますが、AWS の設定で MFA なしでも署名できる状態です | インフラ担当に、KMS の許可へ MFA の条件を付けてもらってください（[IAMポリシーの作成](create-iam-policy-for-signing.md)の手順9） |
+| 「MFA 設定済み」がある | N Wallet では MFA を設定していますが、AWS の設定で MFA なしでも署名できる状態です | インフラ担当に、MFA なしの署名を塞いでもらってください（[IAMポリシーの作成](create-iam-policy-for-signing.md)の手順9・10。原因はツールの [`check`](kms-mfa-tool.md) で分かります） |
 
 {% hint style="info" %}
 N Wallet は、ホーム画面や「N Cloud Key 管理」を開いたときなどに、MFA なしでの署名が AWS に拒否されるかを確かめています（実際には署名しません）。インフラ担当が AWS の設定を直した後は、ブラウザを開き直すと、確かめ直した結果が表示されます。
