@@ -10,6 +10,10 @@ IAMユーザーとは、AWS KMSで作成した秘密鍵にアクセスするた�
 署名実行権限を持つユーザーがAWS KMSで作成した秘密鍵をN Walletで使うには、まず該当するユーザーのIAMユーザーを作成し、次に前回作成したIAMポリシーに紐付け、最後に認証情報としてのAccess Key IDとAecret Access Keyを発行する必要があります。本記事では、その方法を説明します。
 {% endhint %}
 
+{% hint style="info" %}
+このページの手順1〜4と[IAMポリシーの作成](create-iam-policy-for-signing.md)は、AWS CloudShell でコマンドを1つ実行してまとめて行うこともできます（[MFA の設定をツールで行う（kms-mfa）](kms-mfa-tool.md)の `onboard`）。
+{% endhint %}
+
 ## 1. IAM ユーザーを作成する
 
 * 「Add users」をクリック
@@ -97,7 +101,7 @@ N Wallet を使う人が、すぐに MFA を登録できるタイミングで行
    ```bash
    date -u -d '+1 hour' +%Y-%m-%dT%H:%M:%SZ
    ```
-4. ポリシー名に `NWalletMfaRegistration` を入力し、「Create policy」をクリック
+4. ポリシー名に `NsuiteMfaRegistration` を入力し、「Create policy」をクリック
 
 {% hint style="warning" %}
 **期限は必ず付けてください。** 登録前にアクセスキーが盗まれると、盗んだ人が先に自分の MFA デバイスを登録できてしまいます。期限は短いほど安全です。
@@ -109,14 +113,14 @@ N Wallet を使う人が、すぐに MFA を登録できるタイミングで行
 
 ### CLI で付ける場合
 
-上の JSON を `nwallet-mfa-registration.json` として保存し、次を実行します（期限は1時間後）。
+上の JSON を `nsuite-mfa-registration.json` として保存し、次を実行します（期限は1時間後）。
 
 ```bash
 DEADLINE=$(date -u -v+1H +%Y-%m-%dT%H:%M:%SZ)   # Linux: date -u -d '+1 hour' +%Y-%m-%dT%H:%M:%SZ
-sed "s/__DEADLINE__/$DEADLINE/g" nwallet-mfa-registration.json > /tmp/nwallet-mfa-registration.json
+sed "s/__DEADLINE__/$DEADLINE/g" nsuite-mfa-registration.json > /tmp/nsuite-mfa-registration.json
 aws iam put-user-policy --user-name <ユーザー名> \
-  --policy-name NWalletMfaRegistration \
-  --policy-document file:///tmp/nwallet-mfa-registration.json
+  --policy-name NsuiteMfaRegistration \
+  --policy-document file:///tmp/nsuite-mfa-registration.json
 ```
 
 ### 「MFA デバイスを登録する権限がありません。」と連絡があったとき
