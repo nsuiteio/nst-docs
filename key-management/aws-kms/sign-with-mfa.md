@@ -1,18 +1,20 @@
 ---
-description: MFA を設定した AWS KMS の N Cloud Key で、署名の前に認証アプリのコードを入力する手順です。
+description: MFA を設定した AWS KMS のアクセスキー（N Cloud Key）で、署名の前に認証アプリのコードを入力する手順です。N Wallet とモバイルアプリの両方を記載しています。
 ---
 
-# MFA を設定した N Cloud Key で署名する
+# MFA のコードを入力して署名する
 
 {% hint style="warning" %}
 本手順の対象者：\
-N Wallet を使う人
+署名する人（N Wallet・N Suite モバイルアプリ）
 {% endhint %}
 
-MFA を設定した N Cloud Key では、署名の前に、スマホの認証アプリに表示される6桁のコードを入力します。
+MFA を設定したアクセスキーでは、署名の前に、スマホの認証アプリに表示される6桁のコードを入力します。
 
 ## 署名の手順
 
+{% tabs %}
+{% tab title="N Wallet" %}
 **① 署名の確認画面で内容を確認し、「署名」をクリック**
 
 <figure><img src="../../.gitbook/assets/n-wallet-sign-confirm.png" alt="署名リクエストの確認画面" width="357"><figcaption><p>署名の確認画面</p></figcaption></figure>
@@ -23,26 +25,32 @@ MFA を設定した N Cloud Key では、署名の前に、スマホの認証ア
 
 <figure><img src="../../.gitbook/assets/n-wallet-mfa-sign-code-filled.png" alt="MFA コードを6桁入力したところ" width="357"><figcaption><p>6桁を入力したところ</p></figcaption></figure>
 
+<figure><img src="../../.gitbook/assets/n-wallet-mfa-sign-code-wrong.png" alt="コードが正しくないときの表示" width="357"><figcaption><p>コードが正しくないとき</p></figcaption></figure>
+{% endtab %}
+
+{% tab title="モバイルアプリ" %}
+**① 署名の確認画面で内容を確認し、「署名」をタップ**
+
+**② 生体認証を行う**
+
+**③「MFA コード」に、認証アプリに表示されている6桁のコードを入力し、「署名」をタップ**
+
+<figure><img src="../../.gitbook/assets/mobile-kms-mfa-sign-code.png" alt="署名の確認画面の上に表示された MFA コードの入力" width="300"><figcaption><p>「MFA コード」</p></figcaption></figure>
+{% endtab %}
+{% endtabs %}
+
 コードが正しくない場合は、「コードが正しくないか、MFA デバイスの ARN が違います。新しいコードを入力してください。」と表示されます。その場で、認証アプリの新しいコードを入力し直してください。
 
-<figure><img src="../../.gitbook/assets/n-wallet-mfa-sign-code-wrong.png" alt="コードが正しくないときの表示" width="357"><figcaption><p>コードが正しくないとき</p></figcaption></figure>
-
 {% hint style="info" %}
-「MFA コード」の「キャンセル」をクリックすると、署名の確認画面に戻ります。署名のリクエストを拒否したことにはなりません。
+「MFA コード」の「キャンセル」を押すと、署名の確認画面に戻ります。署名のリクエストを拒否したことにはなりません。
 {% endhint %}
 
 ## コードを求められるタイミング
 
 * 正しいコードを入力すると、その後およそ1時間は、コードなしで署名できます。
 * 1時間の期限の少し前（10分前）から、再びコードを求めます。作業中でも、1時間ごとに入力が必要です。
-* ブラウザを閉じると、次の署名でコードを求めます（N Wallet は、コードで取得した一時的な認証情報をディスクに保存しません）。
+* N Wallet ではブラウザを閉じると、モバイルアプリではアプリを終了すると、次の署名でコードを求めます（コードで取得した一時的な認証情報は保存しません）。
 * 一度使ったコードは、再び使えません。続けてコードを求められた場合は、認証アプリのコードが次に切り替わるのを待って入力してください。
-
-## モバイルアプリの場合
-
-署名の確認画面で「署名」をタップすると、生体認証の後に「MFA コード」が表示されます。6桁のコードを入力し、「署名」をタップします。コードを求めるタイミングは N Wallet と同じです。ただし、アプリを終了すると、次の署名でコードを求めます。
-
-<figure><img src="../../.gitbook/assets/mobile-kms-mfa-sign-code.png" alt="署名の確認画面の上に表示された MFA コードの入力" width="300"><figcaption><p>「MFA コード」</p></figcaption></figure>
 
 ## うまくいかないとき
 
@@ -58,4 +66,4 @@ MFA を設定した N Cloud Key では、署名の前に、スマホの認証ア
 
 **「AWSのアクセスキーに署名権限がありません。」と表示される**
 
-AWS のポリシーで KMS の利用に MFA を必須にしている場合は、「N Cloud Key 管理」の「MFA 設定」で MFA を設定してください（[MFA 設定と「MFA なしで署名できます」の警告](n-wallet-mfa-settings.md)）。MFA を設定済みの場合は、インフラ担当に権限設定の確認を依頼してください。
+AWS のポリシーで KMS の利用に MFA を必須にしている場合は、「MFA 設定」で MFA を設定してください（[MFA を設定する](n-wallet-mfa-settings.md)）。MFA を設定済みの場合は、インフラ担当に権限設定の確認を依頼してください。
