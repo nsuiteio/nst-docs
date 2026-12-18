@@ -46,7 +46,7 @@
     * [アドレスのN Walletへの追加方法](key-management/aws-kms/add-address-to-n-wallet.md)
     * [MFA を設定した N Cloud Key で署名する](key-management/aws-kms/sign-with-mfa.md)
     * [MFA 設定と「MFA なしで署名できます」の警告](key-management/aws-kms/n-wallet-mfa-settings.md)
-    * [別の PC・ブラウザで使う](key-management/aws-kms/use-on-another-pc.md)
+    * [別の PC・ブラウザ・モバイルアプリで使う](key-management/aws-kms/use-on-another-pc.md)
     * [アドレスとN Cloud Keyへの名前登録](key-management/aws-kms/register-address-name-in-n-cloud-key.md)
     * [N Walletの手動アップデート](key-management/aws-kms/update-n-wallet.md)
     * [MFA なしで使っている場合の MFA への切り替え](key-management/aws-kms/enable-mfa-for-existing-users.md)

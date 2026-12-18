@@ -1,12 +1,12 @@
 ---
-description: 登録済みの AWS KMS の N Cloud Key に MFA を設定する手順と、「MFA なしで署名できます」の警告が出たときの対応です。
+description: 登録済みの AWS KMS の N Cloud Key に、N Wallet とモバイルアプリで MFA を設定する手順と、「MFA なしで署名できます」の警告が出たときの対応です。
 ---
 
 # MFA 設定と「MFA なしで署名できます」の警告
 
 {% hint style="warning" %}
 本手順の対象者：\
-N Wallet を使う人
+N Wallet・N Suite モバイルアプリを使う人
 {% endhint %}
 
 MFA を使わずに登録した N Cloud Key にも、後から MFA を設定できます。「N Cloud Key 管理」で、対象の N Cloud Key の右側の「･･･」から「MFA 設定」を選択します。
@@ -57,6 +57,40 @@ QR コードは MFA の秘密情報そのものです。アクセスキーやパ
 
 MFA を設定した N Cloud Key は、「N Cloud Key 管理」の一覧に「MFA 設定済み」と表示されます。
 
+## モバイルアプリの場合
+
+ドロワーの「秘密鍵管理」→「その他」タブで、対象のアクセスキーの右側の「・・・」から「MFA 設定」を選択します。タブは「新しく登録」と「ARN を入力」です。
+
+<figure><img src="../../.gitbook/assets/mobile-kms-mfa-key-menu.png" alt="アクセスキーのメニュー。別の環境で使う、MFA 設定、削除" width="300"><figcaption><p>アクセスキーのメニュー</p></figcaption></figure>
+
+### 新しく登録する
+
+モバイルアプリでは、QR コードのかわりにセットアップキーを認証アプリに入力します。
+
+1. 「新しく登録」タブで「セットアップキーを作成」をタップします
+2. 認証アプリで「セットアップキーを入力」を選び、「1. 認証アプリのセットアップ」のアカウント名・セットアップキーを「コピー」して貼り付け、鍵の種類は「時間ベース」を選びます
+3. 「2. コード入力」の「今のコード」と、次に切り替わったコードを「次のコード」に入力し、「登録」をタップします
+
+<figure><img src="../../.gitbook/assets/mobile-kms-mfa-setup-key.png" alt="1. 認証アプリのセットアップ。アカウント名、セットアップキー、鍵の種類" width="300"><figcaption><p>「1. 認証アプリのセットアップ」（画像のセットアップキーはダミーです）</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/mobile-kms-mfa-setup-codes.png" alt="2. コード入力。今のコードと次のコード" width="300"><figcaption><p>「2. コード入力」</p></figcaption></figure>
+
+{% hint style="danger" %}
+セットアップキーは MFA の秘密情報です。ほかの人に見せたり、撮影したりしないでください。
+{% endhint %}
+
+### ARN を入力する
+
+「ARN を入力」タブで、「MFA デバイスの ARN」と認証アプリの6桁のコードを入力し、「保存」をタップします。
+
+<figure><img src="../../.gitbook/assets/mobile-kms-mfa-arn.png" alt="ARN を入力のタブ。MFA デバイスの ARN と MFA コード" width="300"><figcaption><p>「ARN を入力」（画像の ARN は例の値です）</p></figcaption></figure>
+
+### 一覧の表示
+
+一覧のアクセスキーの行に、「MFA 設定済み」または「MFA 未設定」と、MFA なしで署名できる場合は「MFA なしで署名できます」が表示されます。N Wallet のホーム画面のような上部の警告はありません。
+
+<figure><img src="../../.gitbook/assets/mobile-kms-mfa-key-list-status.png" alt="秘密鍵管理のその他タブ。MFA 設定済みの鍵と、MFA 未設定で MFA なしで署名できますの鍵" width="300"><figcaption><p>「秘密鍵管理」の「その他」タブ</p></figcaption></figure>
+
 ## 「MFA なしで署名できます」の警告
 
 MFA なしで署名できる N Cloud Key があると、N Wallet は次の2か所に警告を表示します。
@@ -90,7 +124,7 @@ N Wallet は、ホーム画面や「N Cloud Key 管理」を開いたときな�
 3. **インフラ担当**: 次のどちらかを行う
    * その IAM ユーザーの MFA デバイスが0台になった: [期限付きの MFA 登録用ポリシー](create-iam-user-for-signing.md)を付け直す（ツールなら [`allow-mfa-registration`](kms-mfa-tool.md)）
    * ほかの人の MFA デバイスが残っている: 「Assign MFA device」で新しいスマホを登録し、ARN を伝える（[複数人で N Wallet を使う場合](multiple-signers.md)）
-4. **N Wallet を使う人**: 「MFA 設定」で、手順3の1つ目なら「QR コードで登録」、2つ目なら「ARN を入力」で設定する。ほかの PC・ブラウザでも同じ N Cloud Key を使っている場合は、そちらでも「ARN を入力」で新しい ARN を設定する
+4. **N Wallet を使う人**: 「MFA 設定」で、手順3の1つ目なら「QR コードで登録」（モバイルアプリでは「新しく登録」）、2つ目なら「ARN を入力」で設定する。ほかの PC・ブラウザやモバイルアプリでも同じアクセスキーを使っている場合は、そちらでも「ARN を入力」で新しい ARN を設定する
 
 {% hint style="warning" %}
 AWS で MFA を必須にしている場合、手順2から手順4が終わるまでは署名できません。

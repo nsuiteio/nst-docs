@@ -46,6 +46,10 @@ QR コードは MFA の秘密情報です。対面で読み取ってもらうの
 <figure><img src="../../.gitbook/assets/n-wallet-kms-register-form-mfa-arn.png" alt="初期設定の登録フォーム。MFA はほかの PC・ブラウザで使っている（ARN を入力）が選ばれている" width="357"><figcaption><p>手順1: 「ほかの PC・ブラウザで使っている（ARN を入力）」を選ぶ</p></figcaption></figure>
 
 {% hint style="info" %}
+モバイルアプリでは、「アクセスキー追加」で「ほかの端末で使っている（ARN を入力）」を選びます（[N Walletの初期設定](register-aws-kms-address-in-n-wallet.md)の「モバイルアプリで登録する」）。
+{% endhint %}
+
+{% hint style="info" %}
 すでに N Wallet にそのアクセスキーを登録している場合は、「N Cloud Key 管理」→ 鍵のメニュー →「MFA 設定」→「ARN を入力」で設定します（[MFA 設定](n-wallet-mfa-settings.md)）。
 {% endhint %}
 
