@@ -34,7 +34,7 @@ MFA デバイスの ARN は自動で保存されます。「MFA デバイスを�
 
 <figure><img src="../../.gitbook/assets/n-wallet-mfa-settings-qr-tab.png" alt="MFA 設定の QR コードで登録タブ" width="357"><figcaption><p>「QR コードで登録」タブ</p></figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/n-wallet-mfa-settings-qr-shown.png" alt="QR コードと、1つ目のコード・2つ目のコードの入力欄" width="357"><figcaption><p>QR コードを作成したところ（画像の QR コードはダミーです）</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/n-wallet-mfa-settings-qr-shown.png" alt="QR コードと、今のコード・次のコードの入力欄。次のコードに切り替わるまでの秒数が出ている" width="357"><figcaption><p>QR コードを作成したところ（画像の QR コードはダミーです）</p></figcaption></figure>
 
 {% hint style="danger" %}
 QR コードは MFA の秘密情報そのものです。アクセスキーやパスワードと同じように扱い、ほかの人に見せたり、撮影したりしないでください（N Wallet は QR コードを保存せず、登録の後や画面を閉じたときに破棄します）。
