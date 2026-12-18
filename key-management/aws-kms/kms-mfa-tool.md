@@ -110,7 +110,7 @@ python3 nsuite_kms_mfa.py allow-mfa-registration --user <ユーザー名> --hour
 python3 nsuite_kms_mfa.py check --user <ユーザー名> --key-arn <KMS 鍵の ARN>
 ```
 
-`--key-arn` に指定した鍵だけを確かめます（複数指定できます）。N Wallet は使えるすべての鍵で MFA なしの署名を試して「MFA なしで署名できます」と警告するため、N Wallet で使う鍵はすべて指定してください。`require-mfa` の後は拒否がすべての鍵に掛かるので、指定した鍵の結果がほかの鍵にも当てはまります。
+`--key-arn` に指定した鍵だけを確かめます（複数指定できます）。N Wallet で使う鍵はすべて指定してください（N Wallet の警告は1つ目の鍵でしか確かめないため、ほかの鍵で MFA なしで署名できても警告が出ません。移行用のコードは、すべての鍵で確かめてから作ります）。`require-mfa` の後は拒否がすべての鍵に掛かるので、指定した鍵の結果がほかの鍵にも当てはまります。
 
 次の3つの場合に、署名などの操作が許可されるかを並べて表示します。
 
@@ -175,7 +175,7 @@ N Wallet を使う人全員が MFA を設定した後に、MFA なしでは署�
    <figure><img src="../../.gitbook/assets/kms-mfa-05-require-mfa-apply.png" alt="require-mfa を実行した表示。元に戻すコマンドと check のコマンドが出る"><figcaption></figcaption></figure>
 3. 1分ほど待ってから、表示された `check` のコマンドで確かめる
 
-IAM コンソールでは、IAM ユーザーの「許可」タブに `NsuiteRequireMfa` が表示されます。
+IAM コンソールでは、IAM ユーザーの「許可」（Permissions）タブに `NsuiteRequireMfa` が表示されます。
 
 <figure><img src="../../.gitbook/assets/kms-mfa-06-iam-inline-policies.png" alt="IAM ユーザーの「許可」タブ。NsuiteRequireMfa がインラインポリシーとして並ぶ"><figcaption></figcaption></figure>
 
@@ -196,7 +196,7 @@ IAM コンソールでは、IAM ユーザーの「許可」タブに `NsuiteRequ
 
 * 今まで使っていた許可は書き換えません。拒否は、許可が IAM ポリシー・鍵ポリシー・グラントのどこにあっても優先されるため、許可を探して直す必要がありません
 * 公開鍵の取得（`kms:GetPublicKey`）は拒否しません。MFA を設定していない N Wallet でも、アドレスは表示されます
-* 拒否はすべての鍵に掛かります。同じ IAM ユーザーで、N Wallet 以外の KMS の署名（N Suite モバイルアプリを含む）や、KMS のグラントの作成・鍵ポリシーの変更（暗号化した EBS ボリュームの作成など）も MFA なしではできなくなります。ほかの用途にも使っている IAM ユーザーは、先に分けてください
+* 拒否はすべての鍵に掛かります。同じ IAM ユーザーで、N Suite モバイルアプリの署名や、N Wallet とモバイルアプリ以外の KMS の署名、KMS のグラントの作成・鍵ポリシーの変更（暗号化した EBS ボリュームの作成など）も MFA なしではできなくなります。モバイルアプリでは先に MFA を設定し、ほかの用途にも使っている IAM ユーザーは先に分けてください
 * MFA 登録用ポリシー（`NsuiteMfaRegistration`、以前の手作業の手順で付けた `NWalletMfaRegistration`）が残っていれば、外します
 
 次の場合は、何も変更せずに止まります。
@@ -206,12 +206,12 @@ IAM コンソールでは、IAM ユーザーの「許可」タブに `NsuiteRequ
 | ユーザーに MFA デバイスが無い（FIDO セキュリティキーだけの場合も含む） | `allow-mfa-registration` で登録を許可し、N Wallet を使う人に MFA を設定してもらってから実行し直す |
 | 適用すると、MFA ありでも署名できなくなる | 先に `onboard` で MFA 条件付きの許可を付ける |
 
-AWS に MFA デバイスが登録されているかは、IAM コンソールで IAM ユーザーを開き、「セキュリティ認証情報」タブの「多要素認証 (MFA)」で確かめられます。タイプが「仮想」のデバイスがあれば、`require-mfa` を実行できます。
+AWS に MFA デバイスが登録されているかは、IAM コンソールで IAM ユーザーを開き、「セキュリティ認証情報」（Security credentials）タブの「多要素認証 (MFA)」で確かめられます。タイプが「仮想」のデバイスがあれば、`require-mfa` を実行できます。
 
 <figure><img src="../../.gitbook/assets/kms-mfa-07-iam-mfa-device.png" alt="IAM ユーザーの「セキュリティ認証情報」タブの「多要素認証 (MFA)」。仮想 MFA デバイスが1台ある"><figcaption></figcaption></figure>
 
 {% hint style="danger" %}
-ツールが確かめられるのは、AWS に MFA デバイスが登録されていることまでです。N Wallet で MFA を設定したかは確かめられません。同じアクセスキーを使うすべての PC・ブラウザの「N Cloud Key 管理」で、各鍵に「MFA 設定済み」と出ていることを確かめてから実行してください。設定していない N Wallet と、N Suite モバイルアプリ（MFA に未対応）では署名できなくなります。
+ツールが確かめられるのは、AWS に MFA デバイスが登録されていることまでです。N Wallet やモバイルアプリで MFA を設定したかは確かめられません。同じアクセスキーを使うすべての PC・ブラウザの「N Cloud Key 管理」と、モバイルアプリのアクセスキーの一覧で、各鍵に「MFA 設定済み」と出ていることを確かめてから実行してください。設定していない N Wallet・モバイルアプリと、v1.4.9 より前のモバイルアプリでは署名できなくなります。
 {% endhint %}
 
 {% hint style="info" %}

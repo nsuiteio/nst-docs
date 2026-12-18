@@ -7,7 +7,7 @@ IAMユーザーとは、AWS KMSで作成した秘密鍵にアクセスするた�
 {% endhint %}
 
 {% hint style="info" %}
-署名実行権限を持つユーザーがAWS KMSで作成した秘密鍵をN Walletで使うには、まず該当するユーザーのIAMユーザーを作成し、次に前回作成したIAMポリシーに紐付け、最後に認証情報としてのAccess Key IDとAecret Access Keyを発行する必要があります。本記事では、その方法を説明します。
+署名実行権限を持つユーザーがAWS KMSで作成した秘密鍵をN Walletで使うには、まず該当するユーザーのIAMユーザーを作成し、次に前回作成したIAMポリシーに紐付け、最後に認証情報としてのAccess Key IDとSecret Access Keyを発行する必要があります。本記事では、その方法を説明します。
 {% endhint %}
 
 {% hint style="info" %}
@@ -142,4 +142,29 @@ N Wallet を使う人に、期限内に [N Walletの初期設定](register-aws-k
 
 {% hint style="info" %}
 複数人で使う場合は、一人ずつ IAM ユーザーを作るのがおすすめです（[複数人で N Wallet を使う場合](multiple-signers.md)）。
+{% endhint %}
+
+## アクセスキーを止める・作り直す
+
+N Wallet を使う人が抜けたとき、PC をなくしたとき、アクセスキーや[移行用のコード](use-on-another-pc.md)が漏れたおそれがあるときに行います。
+
+### その人専用の IAM ユーザーの場合
+
+1. IAM ユーザーを開き、「Security credentials」→「Access keys」で、そのアクセスキーの「Actions」→「Deactivate」をクリックする
+2. 抜ける人の場合は、「Multi-factor authentication (MFA)」の MFA デバイスも「Remove」で外す
+3. 引き続き使う場合（PC をなくしたなど）は、手順3で新しいアクセスキーを作って渡す。N Wallet を使う人は、新しい PC で[N Walletの初期設定](register-aws-kms-address-in-n-wallet.md)を行い、MFA は「ほかの PC・ブラウザで使っている（ARN を入力）」を選ぶ
+
+### 同じ IAM ユーザーを複数人で共有している場合
+
+1. 手順3で、新しいアクセスキーを作る
+2. 抜ける人の MFA デバイスを、「Multi-factor authentication (MFA)」から「Remove」で外す
+3. 残る人に、新しいアクセスキーを渡す。残る人は、「N Cloud Key 管理」で古い N Cloud Key を削除し、新しいアクセスキーで追加する（MFA は「ほかの PC・ブラウザで使っている（ARN を入力）」で、自分の ARN を入力）
+4. 全員が登録し直したら、古いアクセスキーを「Deactivate」で止める
+
+{% hint style="warning" %}
+アクセスキーを止めると、そのアクセスキーを登録したすべての PC・ブラウザで署名できなくなります。共有している場合は、残る人が新しいアクセスキーで登録し直してから止めてください（漏えいのおそれがある場合は、先に止めて構いません）。
+{% endhint %}
+
+{% hint style="info" %}
+止めたアクセスキーで問題が無いことを確かめてから、「Delete」で削除してください。1つの IAM ユーザーが持てるアクセスキーは2本までです。
 {% endhint %}
