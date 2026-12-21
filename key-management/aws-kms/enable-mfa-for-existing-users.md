@@ -19,7 +19,7 @@ MFA なしで AWS KMS の N Wallet を使っている組織の、インフラ担
    * 同じ IAM ユーザーを複数人で使っている場合、2人目以降は、インフラ担当が IAM コンソールで MFA デバイスを登録し、本人が「ARN を入力」で設定する（[複数人で使う場合](multiple-signers.md)）
    * ほかの PC・ブラウザやモバイルアプリでも同じアクセスキーを使っている場合は、そちらでも「ARN を入力」で同じ ARN を設定する
 4. **インフラ担当**: IAM コンソールで、各 IAM ユーザーの「Security credentials」に MFA デバイスが登録されたことを確認する
-5. **インフラ担当**: 各 IAM ユーザーに、MFA なしの署名をすべての鍵で拒否するインラインポリシー `NsuiteRequireMfa` を付ける（ツールの [`require-mfa`](kms-mfa-tool.md)、または手作業で[IAMポリシーの作成](create-iam-policy-for-signing.md)の「すでに MFA なしで N Wallet を使っている場合」の JSON を貼る。どちらでも同じポリシーが付きます）
+5. **インフラ担当**: 各 IAM ユーザーに、MFA なしの署名をすべての鍵で拒否するインラインポリシー `NsuiteRequireMfa` を付ける（ツールの [`require-mfa`](kms-mfa-tool.md)、または手作業で[IAMポリシーの作成](create-iam-policy-for-signing.md)の「すでに MFA なしで N Wallet を使っている場合」の JSON を貼る。どちらでも同じポリシーが付きます）。Terraform のモジュールで管理している場合は、`require_mfa = true` にして `terraform apply` する（[MFA の設定をツールで行う](kms-mfa-tool.md)の「Terraform で署名者を管理する場合」）
    * 先に、署名する人に、N Wallet とモバイルアプリ以外の署名で同じ IAM ユーザーのアクセスキーを使っていないか確かめる。使っている場合は、先に IAM ユーザーを分ける（MFA が必要かは IAM ユーザーごとに決まるため、同じ IAM ユーザーで N Wallet だけ MFA 必須にすることはできません）
 6. **署名する人**: ブラウザ（モバイルアプリ）を開き直し、認証アプリのコードを入力して署名できることを確認する（[MFA のコードを入力して署名する](sign-with-mfa.md)）
 
