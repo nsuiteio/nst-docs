@@ -21,6 +21,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 * AWS CloudShell で動きます。必要なのは Python 3.9 以上と AWS CLI v2 だけで、どちらも CloudShell に入っています。インストールは要りません
 * 変更を伴うコマンドは、`--dry-run` を付けると、作るもの・変えるものを表示するだけで終わります
 * 何度実行しても同じ結果になります。既にあるものは作り直しません
+* IAM を Terraform で管理している場合は、署名者を Terraform のモジュールで宣言することもできます（下記「Terraform で署名者を管理する場合」）
 
 ## 1. ツールを取得する
 
@@ -31,7 +32,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-mfa-v<版>`）を選び、次を実行する
 
    ```bash
-   TAG=kms-mfa-v1.0.0
+   TAG=kms-mfa-v1.1.0
    curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_mfa.py"
    ```
 3. 次を実行し、版が表示されることを確かめる
@@ -83,6 +84,7 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-
 * 鍵の許可を外すときは、IAM コンソールで `NsuiteKmsSign` を編集してください（ツールでは外せません）。
 * 複数人で使う場合は、一人ずつ `onboard` するのがおすすめです（[複数人で使う場合](multiple-signers.md)）。
 * 既に MFA なしで署名できるユーザーに実行すると、`!` で始まる注意と `require-mfa` のコマンドが表示されます。`onboard` は許可を足すだけなので、これだけでは MFA は必須になりません（下記「5. 既に使っている署名者を MFA 必須に切り替える」）。
+* Terraform のモジュールで管理している署名者に、ほかの鍵を足そうとすると、何も変更せずに止まります。鍵は Terraform の `key_arns` で足してください（下記「Terraform で署名者を管理する場合」）。
 {% endhint %}
 
 署名する人は、期限内に [アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)で、MFA を新しく登録します。
@@ -205,6 +207,7 @@ IAM コンソールでは、IAM ユーザーの「許可」（Permissions）タ�
 | --- | --- |
 | ユーザーに MFA デバイスが無い（FIDO セキュリティキーだけの場合も含む） | `allow-mfa-registration` で登録を許可し、署名する人に MFA を設定してもらってから実行し直す |
 | 適用すると、MFA ありでも署名できなくなる | 先に `onboard` で MFA 条件付きの許可を付ける |
+| Terraform のモジュールで管理している署名者に、`NsuiteRequireMfa` が無い（または文面が違う） | Terraform で `require_mfa = true` にして `terraform apply` してから実行し直す（文面が違う場合は、モジュールの `ref` をこのツールと同じ版にそろえる）。判定の表示までは行います |
 
 AWS に MFA デバイスが登録されているかは、IAM コンソールで IAM ユーザーを開き、「セキュリティ認証情報」（Security credentials）タブの「多要素認証 (MFA)」で確かめられます。タイプが「仮想」のデバイスがあれば、`require-mfa` を実行できます。
 
@@ -231,6 +234,46 @@ aws iam delete-user-policy --user-name <ユーザー名> --policy-name NsuiteReq
 
 {% hint style="danger" %}
 既に使っている署名者に `onboard` を実行しても、MFA は必須になりません。`onboard` は MFA の条件付きの許可を足すだけで、それまで使っていた MFA の条件が無い許可は残るためです（実行すると注意が表示されます）。MFA を必須にするには `require-mfa` を使ってください。
+{% endhint %}
+
+## Terraform で署名者を管理する場合（任意）
+
+IAM を Terraform で管理している場合は、署名者（IAM ユーザー・使ってよい鍵・MFA 必須か）を Terraform のモジュールで宣言できます。誰にどの鍵の署名を許しているかを、別の台帳ではなく git で管理できます。使わない場合は、ここまでの手順のままで構いません。
+
+```hcl
+module "nsuite_signers" {
+  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v1.1.0"
+
+  signers = {
+    "signer-a" = {
+      key_arns = ["arn:aws:kms:ap-northeast-1:123456789012:key/..."]
+    }
+  }
+}
+```
+
+| 何を | どこで |
+| --- | --- |
+| IAM ユーザー、`NsuiteKmsSign`、`NsuiteRequireMfa` | Terraform のモジュール |
+| アクセスキーの発行、MFA 登録用ポリシー、確認 | このツール（`onboard`・`allow-mfa-registration`・`check`） |
+
+アクセスキーは Terraform では作りません。シークレットが Terraform の state に残るためです。
+
+| やること | 手順 |
+| --- | --- |
+| 署名者を発行する | `signers` に足して `terraform apply` し、`onboard` を実行する（IAM ユーザーと `NsuiteKmsSign` は「変更なし」になり、アクセスキーと MFA 登録用ポリシーだけが作られます） |
+| 鍵を足す・外す | `key_arns` を書き換えて `terraform apply` |
+| MFA 必須に切り替える | [MFA への切り替え](enable-mfa-for-existing-users.md)の手順4まで済ませ、`require-mfa --dry-run` で判定を確かめる。`require_mfa = true` にして `terraform apply` し、`require-mfa` を実行し直す（MFA 登録用ポリシーを外し、判定を確かめます） |
+| 署名者を外す | `signers` から消して `terraform apply` |
+
+{% hint style="danger" %}
+`signers` から消すと、IAM ユーザーと一緒に、アクセスキー・MFA デバイス・ほかのインラインポリシーも削除されます。`terraform plan` にはユーザーの削除しか表示されません。
+{% endhint %}
+
+{% hint style="info" %}
+* `ref` の版（`kms-mfa-v<版>`）は、使うツールの版と同じにしてください。違うとポリシーの文面が食い違い、ツールが止まります。
+* Terraform 1.3 以上、AWS プロバイダー（`hashicorp/aws`）5.44 以上が必要です。
+* 既に使っている署名者を Terraform に取り込む方法など、詳しくは[モジュールの説明](https://github.com/nsuiteio/nsuite-aws-setup/blob/main/kms-mfa/terraform/README.md)を見てください。
 {% endhint %}
 
 ## 実行に必要な権限
