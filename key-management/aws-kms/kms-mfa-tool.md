@@ -32,7 +32,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-mfa-v<版>`）を選び、次を実行する
 
    ```bash
-   TAG=kms-mfa-v1.1.0
+   TAG=kms-mfa-v2.0.0
    curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_mfa.py"
    ```
 3. 次を実行し、版が表示されることを確かめる
@@ -56,14 +56,19 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-
 1. 作るものを確かめる
 
    ```bash
-   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-arn <KMS 鍵の ARN> --dry-run
+   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-arn <KMS 鍵の ARN> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --dry-run
    ```
 2. 署名する人が MFA をすぐ登録できるタイミングで、実行する（確認のプロンプトで `y` を入力します）
 
    ```bash
-   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-arn <KMS 鍵の ARN> --registration-hours 1
+   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-arn <KMS 鍵の ARN> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --registration-hours 1
    ```
-3. 最後に表示される内容（アクセスキー、MFA の登録期限、N Wallet での登録手順）を、署名する人に渡す
+3. アクセスキーのシークレットは、画面には表示されず、`--secret-file` に指定したファイルにだけ書き出されます。CloudShell の「アクション」→「ファイルのダウンロード」でファイルを取り出し、最後に表示される内容（アクセスキー ID、MFA の登録期限、N Wallet での登録手順）と一緒に、署名する人に渡す
+4. 渡し終えたら、ファイルを削除する（CloudShell のホームディレクトリのファイルは、削除するまで残ります）
+
+   ```bash
+   rm ~/nsuite-<ユーザー名>-access-key.txt
+   ```
 
 `onboard` は、次のうち無いものだけを作ります。
 
@@ -75,11 +80,13 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-
 | アクセスキー | ユーザーにアクセスキーが1本も無いときだけ作ります |
 
 {% hint style="danger" %}
-アクセスキーのシークレットは、このときに1回だけ表示されます。メールやチャットに貼らず、別の安全な経路で渡してください。
+アクセスキーのシークレットは、`--secret-file` のファイルにだけ書き出されます（本人だけが読めるパーミッション 600）。`cat` などで画面に表示せず、メールやチャットに貼らずに、パスワード管理ツールなど別の安全な経路で渡してください。
 {% endhint %}
 
 {% hint style="info" %}
 * `--key-arn` は複数指定できます（`--key-arn <ARN1> --key-arn <ARN2>`）。
+* 新しいアクセスキーを作るときは `--secret-file` が必須です。付けていないと、何も変更せずに止まります。指定したファイルが既にある場合も、上書きせずに止まります。
+* AI のエージェント（Claude Code など）に実行させても、シークレットはエージェントの会話には残りません。ただしエージェントはファイルを読めるため、ファイルを読めない設定（サンドボックスなど）にしていない場合は、`--dry-run` を外した実行は管理者が自分で行ってください。
 * 既にアクセスキーがあるユーザーには、新しいアクセスキーを作りません。本人に渡したアクセスキーが分からない場合は、`aws iam delete-access-key` で削除してから実行し直してください。
 * 鍵の許可を外すときは、IAM コンソールで `NsuiteKmsSign` を編集してください（ツールでは外せません）。
 * 複数人で使う場合は、一人ずつ `onboard` するのがおすすめです（[複数人で使う場合](multiple-signers.md)）。
@@ -242,7 +249,7 @@ IAM を Terraform で管理している場合は、署名者（IAM ユーザー�
 
 ```hcl
 module "nsuite_signers" {
-  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v1.1.0"
+  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.0.0"
 
   signers = {
     "signer-a" = {
@@ -261,7 +268,7 @@ module "nsuite_signers" {
 
 | やること | 手順 |
 | --- | --- |
-| 署名者を発行する | `signers` に足して `terraform apply` し、`onboard` を実行する（IAM ユーザーと `NsuiteKmsSign` は「変更なし」になり、アクセスキーと MFA 登録用ポリシーだけが作られます） |
+| 署名者を発行する | `signers` に足して `terraform apply` し、出力 `onboard_commands` のコマンドで `onboard` を実行する（IAM ユーザーと `NsuiteKmsSign` は「変更なし」になり、アクセスキーと MFA 登録用ポリシーだけが作られます。シークレットは `--secret-file` のファイルに書き出されます） |
 | 鍵を足す・外す | `key_arns` を書き換えて `terraform apply` |
 | MFA 必須に切り替える | [MFA への切り替え](enable-mfa-for-existing-users.md)の手順4まで済ませ、`require-mfa --dry-run` で判定を確かめる。`require_mfa = true` にして `terraform apply` し、`require-mfa` を実行し直す（MFA 登録用ポリシーを外し、判定を確かめます） |
 | 署名者を外す | `signers` から消して `terraform apply` |
