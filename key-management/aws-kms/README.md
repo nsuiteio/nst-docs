@@ -44,7 +44,7 @@ MFA は、署名する人の設定と、インフラ担当の AWS の設定が�
 5. [複数人で使う場合](multiple-signers.md)
 
 {% hint style="info" %}
-手順3・4は、AWS CloudShell でコマンドを実行してまとめて行うこともできます。設定した後に、MFA なしで署名できる経路が残っていないかも確かめられます（[MFA の設定をツールで行う（kms-mfa）](kms-mfa-tool.md)）。IAM を Terraform で管理している場合は、署名者を Terraform のモジュールで宣言することもできます（同じページの「Terraform で署名者を管理する場合」）。
+手順3・4は、AWS CloudShell でコマンドを実行してまとめて行うこともできます。設定した後に、MFA なしで署名できる経路が残っていないかも確かめられます（[MFA の設定をツールで行う（kms-signer）](kms-signer-tool.md)）。IAM を Terraform で管理している場合は、署名者を Terraform のモジュールで宣言することもできます（同じページの「Terraform で署名者を管理する場合」）。
 {% endhint %}
 
 ### 署名する人

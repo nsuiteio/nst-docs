@@ -116,7 +116,7 @@ MFA を強制する Deny ポリシーを使う場合は、次を `NotAction` で
 * KMS の鍵ポリシー（ユーザーを直接許可していないか）
 
 {% hint style="info" %}
-これらは、[MFA の設定をツールで行う（kms-mfa）](kms-mfa-tool.md)の `check` でまとめて確かめられます。
+これらは、[MFA の設定をツールで行う（kms-signer）](kms-signer-tool.md)の `check` でまとめて確かめられます。
 {% endhint %}
 
 見つかった許可を直せない場合（ほかの用途と共用のポリシー、AWS 管理ポリシー、鍵ポリシー、グラントなど）は、下の「すでに MFA なしで N Wallet を使っている場合」の `NsuiteRequireMfa` を付けてください。どこで許可していても、MFA なしの署名を拒否できます。
@@ -127,7 +127,7 @@ N Wallet は MFA が効いているかを確かめるため、MFA なしの署�
 
 ## すでに MFA なしで N Wallet を使っている場合
 
-[MFA なしで使っている場合の MFA への切り替え](enable-mfa-for-existing-users.md)の順番で行います。その手順5では、今までの許可を書き換えるかわりに、MFA なしの署名を拒否するポリシーを IAM ユーザーに付けます。[ツールの `require-mfa`](kms-mfa-tool.md) が付けるポリシーと同じものです。
+[MFA なしで使っている場合の MFA への切り替え](enable-mfa-for-existing-users.md)の順番で行います。その手順5では、今までの許可を書き換えるかわりに、MFA なしの署名を拒否するポリシーを IAM ユーザーに付けます。[ツールの `require-mfa`](kms-signer-tool.md) が付けるポリシーと同じものです。
 
 1. IAM ユーザーを開き、「Permissions」→「Add permissions」→「Create inline policy」をクリック
 2. 「JSON」に切り替え、中身をすべて消して次を貼り付ける

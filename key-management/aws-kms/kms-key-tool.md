@@ -35,7 +35,7 @@ N Suite で署名に使う AWS KMS の秘密鍵を、コマンド1つで作れ�
 4. 次を実行する
 
    ```bash
-   TAG=kms-key-v1.0.0
+   TAG=kms-key-v1.0.1
    rm -f nsuite_kms_key.py
    curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_key.py"
    ```
@@ -87,7 +87,7 @@ python3 nsuite_kms_key.py list --verify
 
 ## 3. 次にやること
 
-1. 署名する人の IAM ユーザーを発行する: [MFA の設定をツールで行う（kms-mfa）](kms-mfa-tool.md)の `onboard` で、鍵に `create` が表示したアドレス（`--key-address`）または鍵 ARN（`--key-arn`）を指定します。AWS コンソールで行う場合は、[IAMポリシーの作成](create-iam-policy-for-signing.md)と[IAMユーザーの作成](create-iam-user-for-signing.md)に進みます
+1. 署名する人の IAM ユーザーを発行する: [MFA の設定をツールで行う（kms-signer）](kms-signer-tool.md)の `onboard` で、鍵に `create` が表示したアドレス（`--key-address`）または鍵 ARN（`--key-arn`）を指定します。AWS コンソールで行う場合は、[IAMポリシーの作成](create-iam-policy-for-signing.md)と[IAMユーザーの作成](create-iam-user-for-signing.md)に進みます
 2. 署名する人が、N Wallet にアクセスキーを登録し、アドレスを追加する（[アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)）
 
 ## 手元の PC で使う場合
