@@ -1,5 +1,9 @@
 # AWS KMSの秘密鍵作成手順 （macOS向け）
 
+{% hint style="info" %}
+AWS CloudShell が使える場合は、[AWS KMSの秘密鍵作成手順（ツール kms-key）](kms-key-tool.md)のほうが簡単です。AWS CLI のインストール、鍵を作るための IAM ユーザーとアクセスキーの発行が要りません。どちらで作った鍵も同じように使えます。
+{% endhint %}
+
 ## 1. AWS CLIのインストール
 
 ① macOS pkg ファイルをダウンロード

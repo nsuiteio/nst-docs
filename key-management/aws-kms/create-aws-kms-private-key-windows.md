@@ -1,5 +1,9 @@
 # AWS KMSの秘密鍵作成手順（Windows向け）
 
+{% hint style="info" %}
+AWS CloudShell が使える場合は、[AWS KMSの秘密鍵作成手順（ツール kms-key）](kms-key-tool.md)のほうが簡単です。AWS CLI のインストール、鍵を作るための IAM ユーザーとアクセスキーの発行が要りません。どちらで作った鍵も同じように使えます。
+{% endhint %}
+
 {% hint style="warning" %}
 こちらの手順ではWindowsの[コマンドプロンプト](https://www.modis.co.jp/candidate/insight/column_28)を使用します。予め使用方法について、ご確認ください。
 {% endhint %}

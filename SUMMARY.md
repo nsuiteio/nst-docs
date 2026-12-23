@@ -35,6 +35,7 @@
     * [既存のマルチシグウォレットからアドレスを削除](key-management/multisig-wallet/remove-address-from-existing-multisig-wallet.md)
   * [AWS KMS](key-management/aws-kms/README.md)
     * [初回ログイン手順](key-management/aws-kms/first-login.md)
+    * [AWS KMSの秘密鍵作成手順（ツール kms-key）](key-management/aws-kms/kms-key-tool.md)
     * [AWS KMSの秘密鍵作成手順 （macOS向け）](key-management/aws-kms/create-aws-kms-private-key-macos.md)
     * [AWS KMSの秘密鍵作成手順（Windows向け）](key-management/aws-kms/create-aws-kms-private-key-windows.md)
     * [IAMポリシーの作成：秘密鍵の署名権限を作成する手順](key-management/aws-kms/create-iam-policy-for-signing.md)
