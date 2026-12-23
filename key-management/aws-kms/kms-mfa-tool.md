@@ -32,7 +32,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-mfa-v<版>`）を選び、次を実行する
 
    ```bash
-   TAG=kms-mfa-v2.1.1
+   TAG=kms-mfa-v2.2.0
    curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_mfa.py"
    ```
 3. 次を実行し、版が表示されることを確かめる
@@ -53,12 +53,26 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 
 KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-macos.md)で作っておきます。
 
+### 鍵の指定のしかた
+
+鍵は、次のどれかで指定します（どれか1つ以上。複数指定できます）。ARN をコンソールで探さなくても、鍵を作ったときに表示されたアドレスで指定できます。
+
+| オプション | 指定するもの |
+| --- | --- |
+| `--key-address` | 鍵のアドレス（`nsuite-kmscli new` が表示する `0x…`。大文字小文字は問いません） |
+| `--key-alias` | 鍵の別名（`alias/` は省略できます） |
+| `--key-arn` | 鍵の ARN |
+
+アドレスと別名は、いまのリージョン（CloudShell なら開いているリージョン）で探し、`鍵: <指定したもの> → <ARN>` と表示してから使います。見つからない場合は、CloudShell のリージョンが鍵を作ったリージョンと合っているかを確かめてください。
+
+### オプション
+
 `onboard` に指定するオプションは次のとおりです。
 
 | オプション | 内容 |
 | --- | --- |
 | `--user` | 署名する人の IAM ユーザー名（必須） |
-| `--key-arn` | 署名に使ってよい KMS の鍵の ARN（必須。複数指定できます） |
+| `--key-address`・`--key-alias`・`--key-arn` | 署名に使ってよい KMS の鍵（どれか1つ以上必須。複数指定できます。上記「鍵の指定のしかた」） |
 | `--secret-file` | アクセスキーのシークレットを書き出すファイル（新しいアクセスキーを作るときは必須） |
 | `--registration-hours` | 署名する人が MFA を登録できる期限。今から何時間かを指定します（省略すると1時間、最長168時間 = 7日） |
 | `--path` | 新しく作る IAM ユーザーのパス（例: `/sales/`。省略可） |
@@ -81,12 +95,14 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-
 1. 作るものを確かめる
 
    ```bash
-   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-arn <KMS 鍵の ARN> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --dry-run
+   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-address <鍵のアドレス 0x…> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --dry-run
    ```
-2. 実行する（確認のプロンプトで `y` を入力します）。期限は実行した時刻から数えるので、署名する人が登録できるタイミングに合わせて実行します
+
+   最後に「次はこれを貼って実行してください」と、`--dry-run` を外した実行用のコマンド（鍵は ARN に直したもの）が表示されます。
+2. 実行する（確認のプロンプトで `y` を入力します）。手順1で表示されたコマンドをそのまま貼れます。期限は実行した時刻から数えるので、署名する人が登録できるタイミングに合わせて実行します
 
    ```bash
-   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-arn <KMS 鍵の ARN> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --registration-hours 1
+   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-address <鍵のアドレス 0x…> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --registration-hours 1
    ```
 
    他社に渡して7日以内に登録してもらう場合は、`--registration-hours 168` にします。
@@ -111,7 +127,8 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-
 {% endhint %}
 
 {% hint style="info" %}
-* `--key-arn` は複数指定できます（`--key-arn <ARN1> --key-arn <ARN2>`）。
+* 鍵は複数指定できます（`--key-address <アドレス1> --key-address <アドレス2>`。`--key-arn` などと混ぜても構いません）。
+* 実行し終えると、署名する人が MFA を登録した後に流す `check` のコマンドが表示されます。
 * 新しいアクセスキーを作るときは `--secret-file` が必須です。付けていないと、何も変更せずに止まります。指定したファイルが既にある場合も、上書きせずに止まります。
 * AI のエージェント（Claude Code など）に実行させても、シークレットはエージェントの会話には残りません。ただしエージェントはファイルを読めるため、ファイルを読めない設定（サンドボックスなど）にしていない場合は、`--dry-run` を外した実行は管理者が自分で行ってください。
 * 既にアクセスキーがあるユーザーには、新しいアクセスキーを作りません。本人に渡したアクセスキーが分からない場合は、`aws iam delete-access-key` で削除してから実行し直してください。
@@ -143,10 +160,10 @@ python3 nsuite_kms_mfa.py allow-mfa-registration --user <ユーザー名> --hour
 署名者に MFA の条件を付けた後に実行します。読み取り専用で、何も変更しません。
 
 ```bash
-python3 nsuite_kms_mfa.py check --user <ユーザー名> --key-arn <KMS 鍵の ARN>
+python3 nsuite_kms_mfa.py check --user <ユーザー名> --key-address <鍵のアドレス 0x…>
 ```
 
-`--key-arn` に指定した鍵だけを確かめます（複数指定できます）。N Wallet で使う鍵はすべて指定してください（N Wallet の警告は1つ目の鍵でしか確かめないため、ほかの鍵で MFA なしで署名できても警告が出ません。移行用のコードは、すべての鍵で確かめてから作ります）。`require-mfa` の後は拒否がすべての鍵に掛かるので、指定した鍵の結果がほかの鍵にも当てはまります。
+指定した鍵だけを確かめます（複数指定できます。指定のしかたは「2. 新しい署名者を発行する」の「鍵の指定のしかた」と同じです）。N Wallet で使う鍵はすべて指定してください（N Wallet の警告は1つ目の鍵でしか確かめないため、ほかの鍵で MFA なしで署名できても警告が出ません。移行用のコードは、すべての鍵で確かめてから作ります）。`require-mfa` の後は拒否がすべての鍵に掛かるので、指定した鍵の結果がほかの鍵にも当てはまります。
 
 次の3つの場合に、署名などの操作が許可されるかを並べて表示します。
 
@@ -196,7 +213,7 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
 1. 適用する前と後の判定を確かめる（何も変更しません）
 
    ```bash
-   python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-arn <KMS 鍵の ARN> --dry-run
+   python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-address <鍵のアドレス 0x…> --dry-run
    ```
 
    <figure><img src="../../.gitbook/assets/kms-mfa-04-require-mfa-dry-run.png" alt="require-mfa --dry-run の表示。いまと適用後の判定が並ぶ"><figcaption></figcaption></figure>
@@ -205,7 +222,7 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
 2. 実行する（確認のプロンプトで `y` を入力します）
 
    ```bash
-   python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-arn <KMS 鍵の ARN>
+   python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-address <鍵のアドレス 0x…>
    ```
 
    <figure><img src="../../.gitbook/assets/kms-mfa-05-require-mfa-apply.png" alt="require-mfa を実行した表示。元に戻すコマンドと check のコマンドが出る"><figcaption></figcaption></figure>
@@ -228,7 +245,7 @@ IAM コンソールでは、IAM ユーザーの「許可」（Permissions）タ�
   + NsuiteRequireMfa（MFA が無い・1時間を超えた署名を、すべての鍵で拒否）を付ける
 ```
 
-`require-mfa` は、そのユーザーにインラインポリシー `NsuiteRequireMfa` を付けます。MFA が無いとき（または MFA から1時間を超えたとき）に、**すべての鍵**での署名（`kms:Sign`）と、MFA を迂回できる操作（`kms:CreateGrant`・`kms:PutKeyPolicy`）を拒否します。付けるポリシーは、[IAMポリシーの作成](create-iam-policy-for-signing.md)の「すでに MFA なしで N Wallet を使っている場合」で手作業で貼る JSON と同じです。`--key-arn` に指定した鍵は、適用前後の判定の表示と、適用すると署名できなくなる場合に止めるための確認に使います。
+`require-mfa` は、そのユーザーにインラインポリシー `NsuiteRequireMfa` を付けます。MFA が無いとき（または MFA から1時間を超えたとき）に、**すべての鍵**での署名（`kms:Sign`）と、MFA を迂回できる操作（`kms:CreateGrant`・`kms:PutKeyPolicy`）を拒否します。付けるポリシーは、[IAMポリシーの作成](create-iam-policy-for-signing.md)の「すでに MFA なしで N Wallet を使っている場合」で手作業で貼る JSON と同じです。指定した鍵は、適用前後の判定の表示と、適用すると署名できなくなる場合に止めるための確認に使います。
 
 * 今まで使っていた許可は書き換えません。拒否は、許可が IAM ポリシー・鍵ポリシー・グラントのどこにあっても優先されるため、許可を探して直す必要がありません
 * 公開鍵の取得（`kms:GetPublicKey`）は拒否しません。MFA を設定していない N Wallet でも、アドレスは表示されます
@@ -276,7 +293,7 @@ IAM を Terraform で管理している場合は、署名者（IAM ユーザー�
 
 ```hcl
 module "nsuite_signers" {
-  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.1.1"
+  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.2.0"
 
   signers = {
     "signer-a" = {
@@ -318,3 +335,5 @@ module "nsuite_signers" {
 | `onboard` | `kms:DescribeKey`、`iam:GetUser`、`iam:CreateUser`、`iam:GetUserPolicy`、`iam:PutUserPolicy`、`iam:ListMFADevices`、`iam:ListAccessKeys`、`iam:CreateAccessKey`。MFA なしで署名できる経路を調べるのに `iam:SimulatePrincipalPolicy`、`kms:GetKeyPolicy`、`kms:ListGrants`（無くても発行はできます） |
 | `allow-mfa-registration` | `iam:GetUser`、`iam:ListMFADevices`、`iam:PutUserPolicy` |
 | `require-mfa` | `kms:DescribeKey`、`iam:GetUser`、`iam:ListMFADevices`、`iam:GetUserPolicy`、`iam:PutUserPolicy`、`iam:DeleteUserPolicy`、`iam:SimulatePrincipalPolicy`、`kms:GetKeyPolicy`、`kms:ListGrants` |
+
+鍵を `--key-address` で指定する場合は `kms:ListAliases` と `kms:DescribeKey`、`--key-alias` で指定する場合は `kms:DescribeKey` も必要です。
