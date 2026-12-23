@@ -18,7 +18,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 | `require-mfa` | 既に使っている署名者を、MFA なしでは署名できないようにする |
 | `check` | MFA なしで署名できる経路が残っていないかを確かめる（読み取り専用） |
 
-* AWS CloudShell で動きます。必要なのは Python 3.9 以上と AWS CLI v2 だけで、どちらも CloudShell に入っています。インストールは要りません
+* AWS CloudShell でも、手元の PC でも動きます。必要なのは Python 3.9 以上と AWS CLI v2 だけで、どちらも CloudShell に入っています。インストールは要りません
 * 変更を伴うコマンドは、`--dry-run` を付けると、作るもの・変えるものを表示するだけで終わります
 * 何度実行しても同じ結果になります。既にあるものは作り直しません
 * IAM を Terraform で管理している場合は、署名者を Terraform のモジュールで宣言することもできます（下記「Terraform で署名者を管理する場合」）
@@ -32,7 +32,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-mfa-v<版>`）を選び、次を実行する
 
    ```bash
-   TAG=kms-mfa-v2.3.0
+   TAG=kms-mfa-v2.4.0
    curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_mfa.py"
    ```
 3. 次を実行し、版が表示されることを確かめる
@@ -46,7 +46,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 
 <figure><img src="../../.gitbook/assets/kms-mfa-02-upload-file.png" alt="CloudShell の「アクション」メニューの「ファイルのアップロード」"><figcaption></figcaption></figure>
 
-* CloudShell 以外で実行する場合は、`--profile <プロファイル名>` をサブコマンドの前に付けます（例: `python3 nsuite_kms_mfa.py --profile admin check ...`）。
+* 手元の PC で実行する場合は、下記「手元の PC で使う場合」を見てください。
 {% endhint %}
 
 ## 2. 新しい署名者を発行する（onboard）
@@ -310,7 +310,7 @@ IAM を Terraform で管理している場合は、署名者（IAM ユーザー�
 
 ```hcl
 module "nsuite_signers" {
-  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.3.0"
+  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.4.0"
 
   signers = {
     "signer-a" = {
@@ -343,6 +343,31 @@ module "nsuite_signers" {
 * Terraform 1.3 以上、AWS プロバイダー（`hashicorp/aws`）5.44 以上が必要です。
 * 既に使っている署名者を Terraform に取り込む方法など、詳しくは[モジュールの説明](https://github.com/nsuiteio/nsuite-aws-setup/blob/main/kms-mfa/terraform/README.md)を見てください。
 {% endhint %}
+
+## 手元の PC で使う場合
+
+手元の PC では、AWS CLI のプロファイルを `--profile` で指定します。プロファイルを取り違えると別のアカウントに IAM ユーザーやアクセスキーを作ってしまうため、`--account-id` も付けてください。
+
+```bash
+python3 nsuite_kms_mfa.py --profile <プロファイル名> --account-id <12桁のアカウント ID> --region ap-northeast-1 check --user <ユーザー名> --key-address <アドレス>
+```
+
+| オプション | 意味 |
+| --- | --- |
+| `--profile` | 使う AWS CLI のプロファイル |
+| `--account-id` | 接続先のアカウント ID。プロファイルの接続先が違うアカウントだったときは、何も変えずに止まります |
+| `--region` | アドレス・別名で鍵を探すリージョンと、一覧から選ぶときのリージョン。ARN で指定した鍵は ARN のリージョンを使います。付けなければ AWS CLI の既定のリージョンです |
+
+* この3つは、サブコマンドの前にも後にも書けます。`--dry-run` の後に表示される「次に実行するコマンド」にも引き継がれます。
+* CloudShell でも同じオプションを使えます。
+
+### AI のエージェントに実行させる場合
+
+AI のエージェント（Claude Code など）に実行させることもできます。対話できないときは、確認が要る操作は `--yes` が無ければ何も変えずに止まります。
+
+* まず `--dry-run` を付けて実行させ、表示された内容を人が確かめてから、`--yes` を付けて実行させてください。
+* 新しいアクセスキーを作る `onboard` の本実行（`--dry-run` を外した実行）は、エージェントがシークレットのファイルを読めない設定にしていない限り、管理者が自分で実行してください（上記「2. 新しい署名者を発行する」）。
+* 手順と注意は `python3 nsuite_kms_mfa.py --help` にも書いてあります。
 
 ## 実行に必要な権限
 
