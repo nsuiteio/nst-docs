@@ -12,7 +12,7 @@ description: AWS KMS の秘密鍵を作り、署名に使う IAM ユーザーと
 
 事前に、AWS KMS を使える AWS アカウントを用意してください（[https://aws.amazon.com/jp/kms/](https://aws.amazon.com/jp/kms/)）。
 
-1. [AWS KMS の秘密鍵の作成（ツール kms-key）](kms-key-tool.md)（AWS CloudShell でコマンドを1つ実行します。手元の PC で作る場合は [macOS](create-aws-kms-private-key-macos.md) / [Windows](create-aws-kms-private-key-windows.md) の手順もあります）
+1. [AWS KMS の秘密鍵の作成（ツール kms-key）](kms-key-tool.md)（AWS CloudShell でコマンドを1つ実行します。手元の PC で作る場合は [nsuite-kmscli の手順](create-aws-kms-private-key-nsuite-kmscli.md)もあります）
 2. [IAMポリシーの作成](create-iam-policy-for-signing.md)（MFA の条件を含む）
 3. [IAMユーザーの作成](create-iam-user-for-signing.md)（MFA 登録用のポリシーを含む）
 4. [複数人で使う場合](multiple-signers.md)
