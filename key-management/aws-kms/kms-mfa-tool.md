@@ -51,7 +51,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 
 ## 2. 新しい署名者を発行する（onboard）
 
-KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-macos.md)で作っておきます。
+KMS の鍵は、先に[AWS KMSの秘密鍵の作成（ツール kms-key）](kms-key-tool.md)（または [macOS](create-aws-kms-private-key-macos.md) / [Windows](create-aws-kms-private-key-windows.md) の手順）で作っておきます。
 
 ### 鍵の指定のしかた
 
@@ -59,7 +59,7 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-
 
 | オプション | 指定するもの |
 | --- | --- |
-| `--key-address` | 鍵のアドレス（`nsuite-kmscli new` が表示する `0x…`。大文字小文字は問いません） |
+| `--key-address` | 鍵のアドレス（kms-key の `create` や `nsuite-kmscli new` が表示する `0x…`。大文字小文字は問いません） |
 | `--key-alias` | 鍵の別名（`alias/` は省略できます） |
 | `--key-arn` | 鍵の ARN |
 

@@ -38,7 +38,7 @@ MFA は、署名する人の設定と、インフラ担当の AWS の設定が�
 ### インフラ担当（AWS の管理者）
 
 1. [初回ログイン手順](first-login.md)
-2. AWS KMS の秘密鍵の作成（[macOS](create-aws-kms-private-key-macos.md) / [Windows](create-aws-kms-private-key-windows.md)）
+2. [AWS KMS の秘密鍵の作成（ツール kms-key）](kms-key-tool.md)（AWS CloudShell でコマンドを1つ実行します。手元の PC で作る場合は [macOS](create-aws-kms-private-key-macos.md) / [Windows](create-aws-kms-private-key-windows.md) の手順もあります）
 3. [IAMポリシーの作成](create-iam-policy-for-signing.md)（MFA の条件を含む）
 4. [IAMユーザーの作成](create-iam-user-for-signing.md)（MFA 登録用のポリシーを含む）
 5. [複数人で使う場合](multiple-signers.md)
