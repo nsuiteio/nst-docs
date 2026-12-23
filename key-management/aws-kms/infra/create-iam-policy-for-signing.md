@@ -1,4 +1,4 @@
-# IAMポリシーの作成：秘密鍵の署名権限を作成する手順
+# IAMポリシーの作成
 
 {% hint style="warning" %}
 IAMポリシーとは？
@@ -8,33 +8,33 @@ AWS KMSでは、鍵の作成、使用、管理を行う際に、アクセス制�
 
 * 組織によって署名権限の付与のパターンが異なります。全社共通で同じ秘密鍵を使用するパターン（下記図）では下記Step4を参照してください。（Step5は割愛）
 
-<figure><img src="../../.gitbook/assets/image (17).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (17).png" alt="" width="563"><figcaption></figcaption></figure>
 
 * プロジェクトや部署毎に異なる秘密鍵を使用するパターン（下記図）ではStep5を参照してください。（Step4は割愛）
 
-<figure><img src="../../.gitbook/assets/image (18).png" alt="" width="563"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (18).png" alt="" width="563"><figcaption></figcaption></figure>
 
 ## IAM ポリシーの作成
 
 1. AWS マネジメントコンソールのIAMの画面で、「Policies」を選択し、「Create Policy」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2021-12-02 at 22.27.15.png>)
+![](<../../../.gitbook/assets/Screen Shot 2021-12-02 at 22.27.15.png>)
 
 2. 「Create Policy」で、Serviceに「KMS」を指定
 
-![](<../../.gitbook/assets/Screen Shot 2021-12-02 at 22.28.02.png>)
+![](<../../../.gitbook/assets/Screen Shot 2021-12-02 at 22.28.02.png>)
 
 3. 「Create Policy」で、Actionsを下記の画像のとおり設定
 
 * 「List」と「Read」は全てにチェックを入れ、「Write」は「Sign」にチェックを入れる。
 
-<figure><img src="../../.gitbook/assets/image (19).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (19).png" alt=""><figcaption></figcaption></figure>
 
 4. AWS KMSに作成した全ての秘密鍵の使用権限を付与する場合
 
 * 「Create Policy」で、Resourcesを下記のとおり「All resources」に設定
 
-![](<../../.gitbook/assets/Screen Shot 2021-12-02 at 22.30.25.png>)
+![](<../../../.gitbook/assets/Screen Shot 2021-12-02 at 22.30.25.png>)
 
 #### 5. AWS KMSに作成した特定の秘密鍵の使用権限を付与する場合
 
@@ -42,38 +42,38 @@ AWS KMSでは、鍵の作成、使用、管理を行う際に、アクセス制�
 * KMS > Customer managed keys にアクセスし秘密鍵の一覧を表示させる。
 * Alias / Key id のいずれかをクリックし詳細画面を開く。
 
-<figure><img src="../../.gitbook/assets/image (20).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (20).png" alt=""><figcaption></figcaption></figure>
 
 * ARN 情報を四角のコピペ用のアイコンをクリックし、クリップボードにコピー
 
-<figure><img src="../../.gitbook/assets/image (21).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (21).png" alt=""><figcaption></figcaption></figure>
 
 * 再度Policyの編集画面に戻り、Policy「Specific」を選択し、「Add ARN」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2021-12-02 at 22.30.20.png>)
+![](<../../../.gitbook/assets/Screen Shot 2021-12-02 at 22.30.20.png>)
 
 * Add ARN(s）で、Specify ARN for Keyの欄にクリップボードの情報をペーストする。
 
-<figure><img src="../../.gitbook/assets/image (22).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (22).png" alt=""><figcaption></figcaption></figure>
 
 * 使用権限を付与したい秘密鍵のRegion / Account / Key idの項目が自動的に反映されたことを確認
 
 #### 6. 「Next Tags」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2021-12-02 at 22.30.25 (1).png>)
+![](<../../../.gitbook/assets/Screen Shot 2021-12-02 at 22.30.25 (1).png>)
 
 7. 「Next Review」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2021-12-02 at 22.32.08.png>)
+![](<../../../.gitbook/assets/Screen Shot 2021-12-02 at 22.32.08.png>)
 
 #### 8. 任意のpolicy名を入力し、「Create policy」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2021-12-02 at 22.32.24.png>)
+![](<../../../.gitbook/assets/Screen Shot 2021-12-02 at 22.32.24.png>)
 
 #### 9. 作成したポリシーに MFA の条件を付ける
 
 {% hint style="danger" %}
-すでに MFA なしで N Wallet を使っている場合は、先に[MFA なしで使っている場合の MFA への切り替え](enable-mfa-for-existing-users.md)を確認してください。この手順を行うと、MFA を設定していない人は署名できなくなります。
+すでに MFA なしで N Wallet を使っている場合は、先に[MFA なしで使っている場合の MFA への切り替え](../enable-mfa-for-existing-users.md)を確認してください。この手順を行うと、MFA を設定していない人は署名できなくなります。
 {% endhint %}
 
 {% hint style="danger" %}
@@ -127,7 +127,7 @@ N Wallet は MFA が効いているかを確かめるため、MFA なしの署�
 
 ## すでに MFA なしで N Wallet を使っている場合
 
-[MFA なしで使っている場合の MFA への切り替え](enable-mfa-for-existing-users.md)の順番で行います。その手順5では、今までの許可を書き換えるかわりに、MFA なしの署名を拒否するポリシーを IAM ユーザーに付けます。[ツールの `require-mfa`](kms-signer-tool.md) が付けるポリシーと同じものです。
+[MFA なしで使っている場合の MFA への切り替え](../enable-mfa-for-existing-users.md)の順番で行います。その手順5では、今までの許可を書き換えるかわりに、MFA なしの署名を拒否するポリシーを IAM ユーザーに付けます。[ツールの `require-mfa`](kms-signer-tool.md) が付けるポリシーと同じものです。
 
 1. IAM ユーザーを開き、「Permissions」→「Add permissions」→「Create inline policy」をクリック
 2. 「JSON」に切り替え、中身をすべて消して次を貼り付ける

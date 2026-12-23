@@ -32,15 +32,15 @@ KMS の利用に MFA を必須にしたアクセスキーは、**アクセスキ
 {% tab title="N Wallet" %}
 「N Cloud Key 管理」で、移す N Cloud Key の右側の「･･･」から「別の環境で使う」を選択し、「移行用のコードをコピー」をクリックします。
 
-<figure><img src="../../.gitbook/assets/n-wallet-n-cloud-key-menu.png" alt="N Cloud Key のメニューの別の環境で使う" width="357"><figcaption><p>N Cloud Key のメニュー</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-n-cloud-key-menu.png" alt="N Cloud Key のメニューの別の環境で使う" width="357"><figcaption><p>N Cloud Key のメニュー</p></figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/n-wallet-mfa-export-migration-code.png" alt="別の環境で使う。移行用のコードをコピー" width="357"><figcaption><p>「別の環境で使う」</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-mfa-export-migration-code.png" alt="別の環境で使う。移行用のコードをコピー" width="357"><figcaption><p>「別の環境で使う」</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="モバイルアプリ" %}
 「秘密鍵管理」→「その他」タブで、移すアクセスキーの右側の「・・・」から「別の環境で使う」を選択し、「移行用のコードをコピー」をタップして、生体認証を行います。
 
-<figure><img src="../../.gitbook/assets/mobile-kms-mfa-export.png" alt="別の環境で使う。移行用のコードをコピー" width="300"><figcaption><p>「別の環境で使う」</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/mobile-kms-mfa-export.png" alt="別の環境で使う。移行用のコードをコピー" width="300"><figcaption><p>「別の環境で使う」</p></figcaption></figure>
 
 アドレスを取得した後でないと、コードをコピーできません。コピーした後は、ほかの文字をコピーしてクリップボードを上書きしてください。
 {% endtab %}
@@ -52,9 +52,9 @@ KMS の利用に MFA を必須にしたアクセスキーは、**アクセスキ
 {% tab title="N Wallet" %}
 初期設定（または「N Cloud Key 管理」の「N Cloud Key 追加」）で、AWS の認証情報の入力画面を開き、上部の「移行用のコードを使う」をクリックします。コピーしたコードを「移行用のコード」に貼り付けて、「登録」をクリックします。
 
-<figure><img src="../../.gitbook/assets/n-wallet-mfa-import-migration-code.png" alt="移行用のコードの入力欄" width="357"><figcaption><p>「移行用のコード」の入力</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-mfa-import-migration-code.png" alt="移行用のコードの入力欄" width="357"><figcaption><p>「移行用のコード」の入力</p></figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/n-wallet-mfa-import-migration-code-invalid.png" alt="このコードは読み取れません" width="357"><figcaption><p>読み取れないコードを貼り付けたとき</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-mfa-import-migration-code-invalid.png" alt="このコードは読み取れません" width="357"><figcaption><p>読み取れないコードを貼り付けたとき</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="モバイルアプリ" %}

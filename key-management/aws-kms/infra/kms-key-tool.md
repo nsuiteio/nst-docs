@@ -2,7 +2,7 @@
 description: N Suite で署名に使う AWS KMS の秘密鍵を、AWS CloudShell や手元の PC からコマンド1つで作るツール（kms-key）の使い方です。
 ---
 
-# AWS KMSの秘密鍵作成手順（ツール kms-key）
+# AWS KMS の秘密鍵の作成（ツール kms-key）
 
 {% hint style="warning" %}
 本手順の対象者：\
@@ -30,7 +30,7 @@ N Suite で署名に使う AWS KMS の秘密鍵を、コマンド1つで作れ�
 2. **画面右上のリージョンを、鍵を作るリージョンにする**（特に指定がなければ「アジアパシフィック (東京) ap-northeast-1」）。CloudShell は、開いたときのリージョンに鍵を作ります
 3. 画面上部の CloudShell のアイコンを押して開く
 
-   <figure><img src="../../.gitbook/assets/kms-mfa-01-open-cloudshell.png" alt="AWS コンソール上部の CloudShell のアイコン"><figcaption></figcaption></figure>
+   <figure><img src="../../../.gitbook/assets/kms-mfa-01-open-cloudshell.png" alt="AWS コンソール上部の CloudShell のアイコン"><figcaption></figcaption></figure>
 
 4. 次を実行する
 
@@ -48,7 +48,7 @@ N Suite で署名に使う AWS KMS の秘密鍵を、コマンド1つで作れ�
 {% hint style="info" %}
 CloudShell からインターネットに出られない場合は、手元で取得したファイルを CloudShell の「アクション」→「ファイルのアップロード」で置いてください。同じ名前のファイルが既にあるとアップロードできないので、先に `rm ~/nsuite_kms_key.py` で消してください。
 
-<figure><img src="../../.gitbook/assets/kms-mfa-02-upload-file.png" alt="CloudShell の「アクション」メニューの「ファイルのアップロード」"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/kms-mfa-02-upload-file.png" alt="CloudShell の「アクション」メニューの「ファイルのアップロード」"><figcaption></figcaption></figure>
 {% endhint %}
 
 ## 2. 鍵を作る（create）
@@ -88,7 +88,7 @@ python3 nsuite_kms_key.py list --verify
 ## 3. 次にやること
 
 1. 署名する人の IAM ユーザーを発行する: [MFA の設定をツールで行う（kms-signer）](kms-signer-tool.md)の `onboard` で、鍵に `create` が表示したアドレス（`--key-address`）または鍵 ARN（`--key-arn`）を指定します。AWS コンソールで行う場合は、[IAMポリシーの作成](create-iam-policy-for-signing.md)と[IAMユーザーの作成](create-iam-user-for-signing.md)に進みます
-2. 署名する人が、N Wallet にアクセスキーを登録し、アドレスを追加する（[アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)）
+2. 署名する人が、N Wallet にアクセスキーを登録し、アドレスを追加する（[アクセスキーを登録する](../signer/register-aws-kms-address-in-n-wallet.md)）
 
 ## 手元の PC で使う場合
 

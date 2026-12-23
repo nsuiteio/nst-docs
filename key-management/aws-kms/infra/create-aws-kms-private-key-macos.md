@@ -1,7 +1,7 @@
-# AWS KMSの秘密鍵作成手順 （macOS向け）
+# AWS KMS の秘密鍵の作成（macOS）
 
 {% hint style="info" %}
-AWS CloudShell が使える場合は、[AWS KMSの秘密鍵作成手順（ツール kms-key）](kms-key-tool.md)のほうが簡単です。AWS CLI のインストール、鍵を作るための IAM ユーザーとアクセスキーの発行が要りません。どちらで作った鍵も同じように使えます。
+AWS CloudShell が使える場合は、[AWS KMS の秘密鍵の作成（ツール kms-key）](kms-key-tool.md)のほうが簡単です。AWS CLI のインストール、鍵を作るための IAM ユーザーとアクセスキーの発行が要りません。どちらで作った鍵も同じように使えます。
 {% endhint %}
 
 ## 1. AWS CLIのインストール
@@ -22,23 +22,23 @@ AWS CloudShell が使える場合は、[AWS KMSの秘密鍵作成手順（ツー
 
 ① AWS マネジメントコンソールのIAMの画面で、「Users」を選択し、「Add users」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2022-06-02 at 21.47.37.png>)
+![](<../../../.gitbook/assets/Screen Shot 2022-06-02 at 21.47.37.png>)
 
 ② 「User name」に任意の名前を入力し、「Select AWS credential type」の「Access key - Programmatic access」にチェックを入れ、「Next: Permissions」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2022-06-02 at 21.48.24.png>)
+![](<../../../.gitbook/assets/Screen Shot 2022-06-02 at 21.48.24.png>)
 
 ③ 「Attach existing policies directly」を選択し、`AWSKeyManagementServicePowerUser`という名前ポリシーにチェックを入れ、「Next: Tags」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2022-06-02 at 21.48.58.png>)
+![](<../../../.gitbook/assets/Screen Shot 2022-06-02 at 21.48.58.png>)
 
 ④ 「Next: Review」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2022-06-02 at 21.49.28.png>)
+![](<../../../.gitbook/assets/Screen Shot 2022-06-02 at 21.49.28.png>)
 
 ⑤「Create user」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2022-06-02 at 21.49.44.png>)
+![](<../../../.gitbook/assets/Screen Shot 2022-06-02 at 21.49.44.png>)
 
 ⑥ 作成したIAM ユーザーの`Access Key ID` と `Secret access key` が表示されるため、メモを控える
 
@@ -46,7 +46,7 @@ AWS CloudShell が使える場合は、[AWS KMSの秘密鍵作成手順（ツー
 この画面を閉じると `Secret access key` は二度と確認できなくなるため、忘れずに情報を控えてください
 {% endhint %}
 
-![](<../../.gitbook/assets/Screen Shot 2022-06-02 at 21.49.50.png>)
+![](<../../../.gitbook/assets/Screen Shot 2022-06-02 at 21.49.50.png>)
 
 
 
@@ -77,7 +77,7 @@ aws configure
 
 管理コンソール右上のプルダウンメニューで確認できます。
 
-![](<../../.gitbook/assets/image (6).png>)
+![](<../../../.gitbook/assets/image (6).png>)
 {% endhint %}
 
 ② AWS CLIの認証用ファイルの適用
@@ -103,11 +103,11 @@ ex.) YOUR\_PROFILE: default
 
 ② 最新のリリースバージョンをクリック
 
-<figure><img src="../../.gitbook/assets/スクリーンショット 2024-03-19 18.11.02.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/スクリーンショット 2024-03-19 18.11.02.png" alt=""><figcaption></figcaption></figure>
 
 ③ 「nsuite-kmscli-macOS.tar.gz」をクリックし、実行ファイルをダウンロード
 
-<figure><img src="../../.gitbook/assets/スクリーンショット 2024-03-19 18.09.55.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/スクリーンショット 2024-03-19 18.09.55.png" alt=""><figcaption></figcaption></figure>
 
 ③ ダウンロードしたnsuite-kmscliの実行ファイルを任意のディレクトリに格納
 
@@ -164,7 +164,7 @@ cd ~/Downloads
 
 * コマンドを実行して、「"nsuite-kmscli" は開いていません」というポップアップが表示された場合は「完了」をクリックし、下記のコマンドを実行した後、コマンドを再実行してください。（手順「**4. nsuite-kmscliのダウンロードと設定**」の④で実行済みの場合、このポップアップは表示されません。）
 
-![](<../../.gitbook/assets/スクリーンショット 2026-12-03 10.58.00.png>)
+![](<../../../.gitbook/assets/スクリーンショット 2026-12-03 10.58.00.png>)
 
 ```
 xattr -d com.apple.quarantine nsuite-kmscli

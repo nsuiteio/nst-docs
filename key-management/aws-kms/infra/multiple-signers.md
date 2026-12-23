@@ -39,13 +39,13 @@ QR コードは MFA の秘密情報です。対面で読み取ってもらうの
 
 ### 後から加わる人が行う
 
-共有のアクセスキーで[アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)を行い、MFA は「ARN を入力」を選んで、伝えられた ARN を入力します。「アドレスを取得」では、自分の認証アプリのコードを入力します。
+共有のアクセスキーで[アクセスキーを登録する](../signer/register-aws-kms-address-in-n-wallet.md)を行い、MFA は「ARN を入力」を選んで、伝えられた ARN を入力します。「アドレスを取得」では、自分の認証アプリのコードを入力します。
 
 {% tabs %}
 {% tab title="N Wallet" %}
 MFA で「ほかの PC・ブラウザで使っている（ARN を入力）」を選びます。
 
-<figure><img src="../../.gitbook/assets/n-wallet-kms-register-form-mfa-arn.png" alt="初期設定の登録フォーム。MFA はほかの PC・ブラウザで使っている（ARN を入力）が選ばれている" width="357"><figcaption><p>「ほかの PC・ブラウザで使っている（ARN を入力）」を選ぶ</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-kms-register-form-mfa-arn.png" alt="初期設定の登録フォーム。MFA はほかの PC・ブラウザで使っている（ARN を入力）が選ばれている" width="357"><figcaption><p>「ほかの PC・ブラウザで使っている（ARN を入力）」を選ぶ</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="モバイルアプリ" %}
@@ -54,7 +54,7 @@ MFA で「ほかの PC・ブラウザで使っている（ARN を入力）」を
 {% endtabs %}
 
 {% hint style="info" %}
-すでにそのアクセスキーを登録している場合は、アクセスキーのメニューの「MFA 設定」→「ARN を入力」で設定します（[MFA を設定する](n-wallet-mfa-settings.md)）。
+すでにそのアクセスキーを登録している場合は、アクセスキーのメニューの「MFA 設定」→「ARN を入力」で設定します（[MFA を設定する](../signer/n-wallet-mfa-settings.md)）。
 {% endhint %}
 
 {% hint style="info" %}
