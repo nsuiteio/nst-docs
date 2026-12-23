@@ -32,7 +32,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-signer-v<版>`）を選び、次を実行する
 
    ```bash
-   TAG=kms-signer-v3.0.0
+   TAG=kms-signer-v3.0.1
    curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_signer.py"
    ```
 3. 次を実行し、版が表示されることを確かめる
@@ -150,6 +150,7 @@ KMS の鍵は、先に[AWS KMS の秘密鍵の作成（ツール kms-key）](kms
 * AI のエージェント（Claude Code など）に実行させても、シークレットはエージェントの会話には残りません。ただしエージェントはファイルを読めるため、ファイルを読めない設定（サンドボックスなど）にしていない場合は、`--dry-run` を外した実行は管理者が自分で行ってください。
 * 既にアクセスキーがあるユーザーには、新しいアクセスキーを作りません。本人に渡したアクセスキーが分からない場合は、`aws iam delete-access-key` で削除してから実行し直してください。
 * 鍵の許可を外すときは、IAM コンソールで `NsuiteKmsSign` を編集してください（ツールでは外せません）。
+* `kms-signer-v3.0.0` までの版で `onboard` した署名者は、N Suite モバイルアプリでアドレスを取得できません（`NsuiteKmsSign` に `kms:ListKeyPolicies` がありません）。`kms-signer-v3.0.1` 以降で、同じ鍵を指定して `onboard` を実行し直すと足されます。Terraform のモジュールで管理している署名者は、`ref` を `kms-signer-v3.0.1` 以降に上げて `terraform apply` してください。
 * 複数人で使う場合は、一人ずつ `onboard` するのがおすすめです（[複数人で使う場合](multiple-signers.md)）。
 * 既に MFA なしで署名できるユーザーに実行すると、`!` で始まる注意と `require-mfa` のコマンドが表示されます。`onboard` は許可を足すだけなので、これだけでは MFA は必須になりません（下記「5. 既に使っている署名者を MFA 必須に切り替える」）。
 * Terraform のモジュールで管理している署名者に、ほかの鍵を足そうとすると、何も変更せずに止まります。鍵は Terraform の `key_arns` で足してください（下記「Terraform で署名者を管理する場合」）。
@@ -310,7 +311,7 @@ IAM を Terraform で管理している場合は、署名者（IAM ユーザー�
 
 ```hcl
 module "nsuite_signers" {
-  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-signer/terraform?ref=kms-signer-v3.0.0"
+  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-signer/terraform?ref=kms-signer-v3.0.1"
 
   signers = {
     "signer-a" = {
