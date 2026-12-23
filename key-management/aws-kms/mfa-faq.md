@@ -18,7 +18,7 @@ description: AWS KMS の N Cloud Key の MFA について、表示されたメ�
 | MFA デバイスを登録する権限がありません。 | MFA 登録用ポリシーが無いか、期限切れ。付け直す（[IAMユーザーの作成](infra/create-iam-user-for-signing.md)の手順4、またはツールの [`allow-mfa-registration`](infra/kms-signer-tool.md)）。2台目以降の場合は IAM コンソールで登録する | インフラ担当 |
 | この IAM ユーザーに登録できる MFA デバイスの上限に達しています。 | 1つの IAM ユーザーに MFA デバイスは8台まで。使っていない MFA デバイスを IAM コンソールで外す | インフラ担当 |
 | AWSのアクセスキーに署名権限がありません。 | AWS で MFA を必須にしている場合は、アクセスキーのメニューの「MFA 設定」で MFA を設定する（[MFA を設定する](signer/n-wallet-mfa-settings.md)）。設定済みなら、インフラ担当に権限を確かめてもらう | 署名する人 |
-| MFA の一時認証情報が AWS に拒否されました（有効時間の上限など）。 | サイトから署名をやり直す。何度も出る場合は、`aws:MultiFactorAuthAge` を 3600 以上にする（[IAMポリシーの作成](infra/create-iam-policy-for-signing.md)の手順9） | 署名する人、インフラ担当 |
+| MFA の一時認証情報が AWS に拒否されました（有効時間の上限など）。 | サイトから署名をやり直す。何度も出る場合は、`aws:MultiFactorAuthAge` を 3600 以上にする（[IAMポリシーの作成](infra/create-iam-policy-for-signing.md)の「1. ポリシーを作る」） | 署名する人、インフラ担当 |
 | MFA のコードを入力しましたが、AWS にアドレスの取得を拒否されました。 | 上と同じく `aws:MultiFactorAuthAge` と、KMS の許可を確かめる | インフラ担当 |
 | MFA なしで署名できます | 「MFA 設定済み」が無ければ、署名する人が MFA を設定する。あればインフラ担当が MFA なしの署名を塞ぐ（[MFA を設定する](signer/n-wallet-mfa-settings.md)） | どちらか |
 | AWS の設定で MFA なしでも署名できる状態のため、移行用のコードは作れません。 | インフラ担当が MFA なしの署名を塞いでから、作り直す | インフラ担当 |
