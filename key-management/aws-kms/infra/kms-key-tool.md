@@ -9,7 +9,7 @@ description: N Suite で署名に使う AWS KMS の秘密鍵を、AWS CloudShell
 AWS KMS の鍵を作る AWS の管理者（インフラ担当）
 {% endhint %}
 
-N Suite で署名に使う AWS KMS の秘密鍵を、コマンド1つで作れます。鍵を作り、鍵のアドレスを名前にした別名を付けるところまでを行います。[macOS 向け](create-aws-kms-private-key-macos.md)・[Windows 向け](create-aws-kms-private-key-windows.md)の手順（nsuite-kmscli）と同じ鍵ができ、どちらで作った鍵も同じように使えます。
+N Suite で署名に使う AWS KMS の秘密鍵を、コマンド1つで作れます。鍵を作り、鍵のアドレスを名前にした別名を付けるところまでを行います。[手元の PC で作る手順（nsuite-kmscli）](create-aws-kms-private-key-nsuite-kmscli.md)と同じ鍵ができ、どちらで作った鍵も同じように使えます。
 
 | コマンド | できること |
 | --- | --- |
