@@ -1,32 +1,26 @@
+---
+description: N Wallet（Chrome の拡張機能）を、自動の更新を待たずに最新版に更新する手順です。
+---
+
 # N Walletの手動アップデート
 
 {% hint style="warning" %}
-**手動アップデートが必要なケース**\
-N Walletは、自動でアップデートされるため、基本的には手動でアップデートを行う必要はありません。\
-しかし、N Walletの新しいバージョンがリリースされてから自動でアップデートされるまでの間にタイムラグがある場合があります。
-
-また、N Walletの旧バージョンがN Suite の新バージョンと互換性がない場合、旧バージョンのN Walletをご利用いただけなくなる場合があります。
-
-そのようなケースで、すぐにN Walletをご利用する場合は手動で新しいバージョンにアップデートしてください。
+本手順の対象者：\
+署名する人（N Wallet）
 {% endhint %}
 
+N Wallet は自動で更新されます。すぐに新しい版を使いたいときや、古い版が使えなくなったときは、次の手順で更新してください。
 
+1. Google Chrome のアドレスバーに `chrome://extensions` と入力して開く
+2. 右上の「デベロッパー モード」をオンにする
 
-① Chromeの画面右上のアイコンをクリックし、メニューを表示
+   <figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.53.png" alt="Chrome の拡張機能の画面。右上にデベロッパー モードの切り替えがある"><figcaption></figcaption></figure>
+3. 表示された「更新」をクリックする
 
-<figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.06.png" alt=""><figcaption></figcaption></figure>
+   <figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.04.04.png" alt="デベロッパー モードをオンにすると表示される更新ボタン"><figcaption></figcaption></figure>
+4. N Wallet の「詳細」を開き、バージョンが新しくなったことを確かめる
+5. 「デベロッパー モード」をオフに戻す
 
-② 表示されたメニューの「設定」をクリック
-
-<figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.12.png" alt=""><figcaption></figcaption></figure>
-
-③ Chromeの拡張機能の管理画面で、「デベロッパーモード」をオンに変更
-
-<figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.53.png" alt=""><figcaption></figcaption></figure>
-
-④ 「デベロッパーモード」をオンにすると表示される「更新」ボタンをクリック
-
-<figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.04.04.png" alt=""><figcaption></figcaption></figure>
-
-
-
+{% hint style="info" %}
+「更新」は、入っている拡張機能をすべて更新します。
+{% endhint %}

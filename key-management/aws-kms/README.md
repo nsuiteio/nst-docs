@@ -24,7 +24,7 @@ MFA は、署名する人の設定と、インフラ担当の AWS の設定が�
 | 状態 | 表示 | アクセスキーだけが漏れたとき | 次にやること |
 | --- | --- | --- | --- |
 | MFA を設定していない | 「MFA なしで署名できます」 | 署名される | 署名する人が[MFA を設定する](signer/n-wallet-mfa-settings.md)を行う |
-| N Wallet だけで設定した | 「MFA 設定済み」と「MFA なしで署名できます」 | 署名される | インフラ担当が MFA なしの署名を塞ぐ（[IAMポリシーの作成](infra/create-iam-policy-for-signing.md)の手順9・10） |
+| N Wallet だけで設定した | 「MFA 設定済み」と「MFA なしで署名できます」 | 署名される | インフラ担当が MFA なしの署名を塞ぐ（[IAMポリシーの作成](infra/create-iam-policy-for-signing.md)の「2. MFA なしで署名できる経路が無いか確かめる」） |
 | AWS でも MFA を必須にした | 「MFA 設定済み」だけ | 署名されない | なし |
 
 表示は、N Wallet では「N Cloud Key 管理」、モバイルアプリでは「秘密鍵管理」の「その他」タブに出ます（モバイルアプリでは、1行目は「MFA 未設定」とも表示されます）。

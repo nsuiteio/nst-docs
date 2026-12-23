@@ -170,4 +170,4 @@ AWS KMS の鍵が一覧で表示されます（鍵の名前、アドレス、リ
 
 **「MFA のコードを入力しましたが、AWS にアドレスの取得を拒否されました。」と表示される**
 
-インフラ担当に、KMS の許可（`aws:MultiFactorAuthAge` など）を確認してもらってください（[IAMポリシーの作成](../infra/create-iam-policy-for-signing.md)の手順9）。
+インフラ担当に、KMS の許可（`aws:MultiFactorAuthAge` など）を確認してもらってください（[IAMポリシーの作成](../infra/create-iam-policy-for-signing.md)の「1. ポリシーを作る」）。
