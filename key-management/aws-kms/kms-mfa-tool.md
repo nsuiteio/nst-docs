@@ -32,7 +32,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-mfa-v<版>`）を選び、次を実行する
 
    ```bash
-   TAG=kms-mfa-v2.0.0
+   TAG=kms-mfa-v2.1.0
    curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_mfa.py"
    ```
 3. 次を実行し、版が表示されることを確かめる
@@ -53,16 +53,43 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 
 KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-macos.md)で作っておきます。
 
+`onboard` に指定するオプションは次のとおりです。
+
+| オプション | 内容 |
+| --- | --- |
+| `--user` | 署名する人の IAM ユーザー名（必須） |
+| `--key-arn` | 署名に使ってよい KMS の鍵の ARN（必須。複数指定できます） |
+| `--secret-file` | アクセスキーのシークレットを書き出すファイル（新しいアクセスキーを作るときは必須） |
+| `--registration-hours` | 署名する人が MFA を登録できる期限。今から何時間かを指定します（省略すると1時間、最長168時間 = 7日） |
+| `--path` | 新しく作る IAM ユーザーのパス（例: `/sales/`。省略可） |
+| `--dry-run` | 作るもの・変えるものを表示するだけで、何も変更しません |
+
+### MFA の登録期限（`--registration-hours`）の決め方
+
+期限内は、アクセスキーだけで MFA デバイスを登録できます。期限が長いほど、アクセスキーが漏れたときに第三者が先に MFA を登録できる時間も長くなるため、必要なだけにしてください。
+
+| 場面 | 期限の目安 |
+| --- | --- |
+| 社内の署名する人に、その場で登録してもらう | 1時間（省略時） |
+| 他社に N Wallet のテスト用のアクセスキーを渡し、先方の都合で登録してもらう | 先方が登録できる日までの日数（最長7日 = `--registration-hours 168`） |
+
+* 期限を過ぎても、「3. MFA の登録を許可する」で許可し直せます。
+* 期限を長くした場合は、登録が済んだら「4. MFA が効いているか確かめる」を実行し、表示されるコマンドで MFA 登録用ポリシーを外してください。外さないと、期限まではアクセスキーだけで別の MFA デバイスを追加できます。
+
+### 手順
+
 1. 作るものを確かめる
 
    ```bash
    python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-arn <KMS 鍵の ARN> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --dry-run
    ```
-2. 署名する人が MFA をすぐ登録できるタイミングで、実行する（確認のプロンプトで `y` を入力します）
+2. 実行する（確認のプロンプトで `y` を入力します）。期限は実行した時刻から数えるので、署名する人が登録できるタイミングに合わせて実行します
 
    ```bash
    python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-arn <KMS 鍵の ARN> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --registration-hours 1
    ```
+
+   他社に渡して7日以内に登録してもらう場合は、`--registration-hours 168` にします。
 3. アクセスキーのシークレットは、画面には表示されず、`--secret-file` に指定したファイルにだけ書き出されます。CloudShell の「アクション」→「ファイルのダウンロード」でファイルを取り出し、最後に表示される内容（アクセスキー ID、MFA の登録期限、N Wallet での登録手順）と一緒に、署名する人に渡す
 4. 渡し終えたら、ファイルを削除する（CloudShell のホームディレクトリのファイルは、削除するまで残ります）
 
@@ -94,11 +121,11 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成](create-aws-kms-private-key-
 * Terraform のモジュールで管理している署名者に、ほかの鍵を足そうとすると、何も変更せずに止まります。鍵は Terraform の `key_arns` で足してください（下記「Terraform で署名者を管理する場合」）。
 {% endhint %}
 
-署名する人は、期限内に [アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)で、MFA を新しく登録します。
+署名する人は、期限内に [アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)で、MFA を新しく登録します。登録が済んだら、「4. MFA が効いているか確かめる」を実行してください（MFA 登録用ポリシーが期限内なら、外すコマンドが表示されます）。
 
 ## 3. MFA の登録を許可する（allow-mfa-registration）
 
-署名する人が MFA を新しく登録できるように、MFA 登録用ポリシー `NsuiteMfaRegistration` を、今から `--hours` 時間後までの期限付きで付けます（既にあれば期限を書き換えます）。次の場合に使います。
+署名する人が MFA を新しく登録できるように、MFA 登録用ポリシー `NsuiteMfaRegistration` を、今から `--hours` 時間後（省略すると1時間、最長168時間 = 7日）までの期限付きで付けます（既にあれば期限を書き換えます）。期限の決め方は「2. 新しい署名者を発行する」と同じです。次の場合に使います。
 
 * 既に使っている署名者を MFA 必須に切り替えるとき（下記「MFA なしで使っている署名者に MFA を付ける場合」の手順2）
 * 署名する人から「MFA デバイスを登録する権限がありません。」と連絡があり、`onboard` で付けた期限が切れていたとき
@@ -249,7 +276,7 @@ IAM を Terraform で管理している場合は、署名者（IAM ユーザー�
 
 ```hcl
 module "nsuite_signers" {
-  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.0.0"
+  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.1.0"
 
   signers = {
     "signer-a" = {
