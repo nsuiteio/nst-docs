@@ -17,15 +17,15 @@ MFA を設定したアクセスキーでは、署名の前に、スマホの認�
 {% tab title="N Wallet" %}
 **① 署名の確認画面で内容を確認し、「署名」をクリック**
 
-<figure><img src="../../.gitbook/assets/n-wallet-sign-confirm.png" alt="署名リクエストの確認画面" width="357"><figcaption><p>署名の確認画面</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-sign-confirm.png" alt="署名リクエストの確認画面" width="357"><figcaption><p>署名の確認画面</p></figcaption></figure>
 
 **②「MFA コード」に、認証アプリに表示されている6桁のコードを入力し、「署名」をクリック**
 
-<figure><img src="../../.gitbook/assets/n-wallet-mfa-sign-code-modal.png" alt="MFA コードの入力" width="357"><figcaption><p>「署名」の後に表示される MFA のコードの入力</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-mfa-sign-code-modal.png" alt="MFA コードの入力" width="357"><figcaption><p>「署名」の後に表示される MFA のコードの入力</p></figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/n-wallet-mfa-sign-code-filled.png" alt="MFA コードを6桁入力したところ" width="357"><figcaption><p>6桁を入力したところ</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-mfa-sign-code-filled.png" alt="MFA コードを6桁入力したところ" width="357"><figcaption><p>6桁を入力したところ</p></figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/n-wallet-mfa-sign-code-wrong.png" alt="コードが正しくないときの表示" width="357"><figcaption><p>コードが正しくないとき</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-mfa-sign-code-wrong.png" alt="コードが正しくないときの表示" width="357"><figcaption><p>コードが正しくないとき</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="モバイルアプリ" %}
@@ -35,7 +35,7 @@ MFA を設定したアクセスキーでは、署名の前に、スマホの認�
 
 **③「MFA コード」に、認証アプリに表示されている6桁のコードを入力し、「署名」をタップ**
 
-<figure><img src="../../.gitbook/assets/mobile-kms-mfa-sign-code.png" alt="署名の確認画面の上に表示された MFA コードの入力" width="300"><figcaption><p>「MFA コード」</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/mobile-kms-mfa-sign-code.png" alt="署名の確認画面の上に表示された MFA コードの入力" width="300"><figcaption><p>「MFA コード」</p></figcaption></figure>
 {% endtab %}
 {% endtabs %}
 
@@ -54,11 +54,11 @@ MFA を設定したアクセスキーでは、署名の前に、スマホの認�
 
 ## うまくいかないとき
 
-ほかのメッセージは、[MFA のよくある質問・困ったとき](mfa-faq.md)で探せます。
+ほかのメッセージは、[MFA のよくある質問・困ったとき](../mfa-faq.md)で探せます。
 
 **「MFA の一時認証情報が AWS に拒否されました（有効時間の上限など）。」と表示される**
 
-サイトから署名をやり直し、新しいコードを入力してください。何度も表示される場合は、インフラ担当に KMS の許可の `aws:MultiFactorAuthAge` を確認してもらってください（3600 以上が必要です。[IAMポリシーの作成](create-iam-policy-for-signing.md)の手順9）。
+サイトから署名をやり直し、新しいコードを入力してください。何度も表示される場合は、インフラ担当に KMS の許可の `aws:MultiFactorAuthAge` を確認してもらってください（3600 以上が必要です。[IAMポリシーの作成](../infra/create-iam-policy-for-signing.md)の手順9）。
 
 **「MFA のコードの確認が済んでいません。」と表示される**
 

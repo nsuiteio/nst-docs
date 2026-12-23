@@ -27,7 +27,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 
 1. AWS コンソールに IAM を管理できる権限でサインインし、画面上部の CloudShell のアイコンを押して開く
 
-   <figure><img src="../../.gitbook/assets/kms-mfa-01-open-cloudshell.png" alt="AWS コンソール上部の CloudShell のアイコン"><figcaption></figcaption></figure>
+   <figure><img src="../../../.gitbook/assets/kms-mfa-01-open-cloudshell.png" alt="AWS コンソール上部の CloudShell のアイコン"><figcaption></figcaption></figure>
 
 2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-signer-v<版>`）を選び、次を実行する
 
@@ -44,14 +44,14 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 {% hint style="info" %}
 * CloudShell からインターネットに出られない場合は、手元で取得したファイルを CloudShell の「アクション」→「ファイルのアップロード」で置いてください。アップロードしたファイルはホームディレクトリに置かれます。
 
-<figure><img src="../../.gitbook/assets/kms-mfa-02-upload-file.png" alt="CloudShell の「アクション」メニューの「ファイルのアップロード」"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/kms-mfa-02-upload-file.png" alt="CloudShell の「アクション」メニューの「ファイルのアップロード」"><figcaption></figcaption></figure>
 
 * 手元の PC で実行する場合は、下記「手元の PC で使う場合」を見てください。
 {% endhint %}
 
 ## 2. 新しい署名者を発行する（onboard）
 
-KMS の鍵は、先に[AWS KMSの秘密鍵の作成（ツール kms-key）](kms-key-tool.md)（または [macOS](create-aws-kms-private-key-macos.md) / [Windows](create-aws-kms-private-key-windows.md) の手順）で作っておきます。
+KMS の鍵は、先に[AWS KMS の秘密鍵の作成（ツール kms-key）](kms-key-tool.md)（または [macOS](create-aws-kms-private-key-macos.md) / [Windows](create-aws-kms-private-key-windows.md) の手順）で作っておきます。
 
 ### 鍵の指定のしかた
 
@@ -155,7 +155,7 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成（ツール kms-key）](kms-
 * Terraform のモジュールで管理している署名者に、ほかの鍵を足そうとすると、何も変更せずに止まります。鍵は Terraform の `key_arns` で足してください（下記「Terraform で署名者を管理する場合」）。
 {% endhint %}
 
-署名する人は、期限内に [アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)で、MFA を新しく登録します。登録が済んだら、「4. MFA が効いているか確かめる」を実行してください（MFA 登録用ポリシーが期限内なら、外すコマンドが表示されます）。
+署名する人は、期限内に [アクセスキーを登録する](../signer/register-aws-kms-address-in-n-wallet.md)で、MFA を新しく登録します。登録が済んだら、「4. MFA が効いているか確かめる」を実行してください（MFA 登録用ポリシーが期限内なら、外すコマンドが表示されます）。
 
 ## 3. MFA の登録を許可する（allow-mfa-registration）
 
@@ -217,7 +217,7 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
 | 鍵ポリシーやグラントの許可に「IAM の明示的な拒否が優先されるため、MFA なしでは使えません」と続く | `require-mfa` の拒否で塞がっています。そのままで問題ありません |
 | MFA ありの許可は鍵側（キーポリシー／グラント）にあります | MFA ありで署名できる許可が、IAM ポリシーではなく鍵ポリシーかグラントにあります。表の「MFA あり」は「拒否（暗黙）」と出ますが、問題ありません |
 
-終了コードは、問題が無ければ 0、それ以外は 1 です。最後の確認として、署名する人のアクセスキーの一覧に「MFA なしで署名できます」の警告が出ていないことも確かめてください（[MFA を設定する](n-wallet-mfa-settings.md)）。
+終了コードは、問題が無ければ 0、それ以外は 1 です。最後の確認として、署名する人のアクセスキーの一覧に「MFA なしで署名できます」の警告が出ていないことも確かめてください（[MFA を設定する](../signer/n-wallet-mfa-settings.md)）。
 
 {% hint style="warning" %}
 `check` は、IAM 全般の権限昇格（自分のポリシーを書き換える、MFA の無いロールに切り替える、など）までは確かめません。署名者には、署名に必要なもの以外の IAM の権限を付けないでください。
@@ -233,7 +233,7 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
    python3 nsuite_kms_signer.py require-mfa --user <ユーザー名> --key-address <鍵のアドレス 0x…> --dry-run
    ```
 
-   <figure><img src="../../.gitbook/assets/kms-mfa-04-require-mfa-dry-run.png" alt="require-mfa --dry-run の表示。いまと適用後の判定が並ぶ"><figcaption></figcaption></figure>
+   <figure><img src="../../../.gitbook/assets/kms-mfa-04-require-mfa-dry-run.png" alt="require-mfa --dry-run の表示。いまと適用後の判定が並ぶ"><figcaption></figcaption></figure>
 
    「適用後」の行で、長期キーと ＭＦＡなし の `kms:Sign` が「拒否（明示）」、ＭＦＡあり が「許可」になっていることを確かめます。
 2. 実行する（確認のプロンプトで `y` を入力します）
@@ -242,12 +242,12 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
    python3 nsuite_kms_signer.py require-mfa --user <ユーザー名> --key-address <鍵のアドレス 0x…>
    ```
 
-   <figure><img src="../../.gitbook/assets/kms-mfa-05-require-mfa-apply.png" alt="require-mfa を実行した表示。元に戻すコマンドと check のコマンドが出る"><figcaption></figcaption></figure>
+   <figure><img src="../../../.gitbook/assets/kms-mfa-05-require-mfa-apply.png" alt="require-mfa を実行した表示。元に戻すコマンドと check のコマンドが出る"><figcaption></figcaption></figure>
 3. 1分ほど待ってから、表示された `check` のコマンドで確かめる
 
 IAM コンソールでは、IAM ユーザーの「許可」（Permissions）タブに `NsuiteRequireMfa` が表示されます。
 
-<figure><img src="../../.gitbook/assets/kms-mfa-06-iam-inline-policies.png" alt="IAM ユーザーの「許可」タブ。NsuiteRequireMfa がインラインポリシーとして並ぶ"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/kms-mfa-06-iam-inline-policies.png" alt="IAM ユーザーの「許可」タブ。NsuiteRequireMfa がインラインポリシーとして並ぶ"><figcaption></figcaption></figure>
 
 表示の例（`--dry-run`）:
 
@@ -279,7 +279,7 @@ IAM コンソールでは、IAM ユーザーの「許可」（Permissions）タ�
 
 AWS に MFA デバイスが登録されているかは、IAM コンソールで IAM ユーザーを開き、「セキュリティ認証情報」（Security credentials）タブの「多要素認証 (MFA)」で確かめられます。タイプが「仮想」のデバイスがあれば、`require-mfa` を実行できます。
 
-<figure><img src="../../.gitbook/assets/kms-mfa-07-iam-mfa-device.png" alt="IAM ユーザーの「セキュリティ認証情報」タブの「多要素認証 (MFA)」。仮想 MFA デバイスが1台ある"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/kms-mfa-07-iam-mfa-device.png" alt="IAM ユーザーの「セキュリティ認証情報」タブの「多要素認証 (MFA)」。仮想 MFA デバイスが1台ある"><figcaption></figcaption></figure>
 
 {% hint style="danger" %}
 ツールが確かめられるのは、AWS に MFA デバイスが登録されていることまでです。N Wallet やモバイルアプリで MFA を設定したかは確かめられません。同じアクセスキーを使うすべての PC・ブラウザの「N Cloud Key 管理」と、モバイルアプリのアクセスキーの一覧で、各鍵に「MFA 設定済み」と出ていることを確かめてから実行してください。設定していない N Wallet・モバイルアプリと、v1.4.9 より前のモバイルアプリでは署名できなくなります。
@@ -295,7 +295,7 @@ aws iam delete-user-policy --user-name <ユーザー名> --policy-name NsuiteReq
 
 ## MFA なしで使っている署名者に MFA を付ける場合
 
-[MFA なしで使っている場合の MFA への切り替え](enable-mfa-for-existing-users.md)の順番で行います。ツールは次の手順で使えます。
+[MFA なしで使っている場合の MFA への切り替え](../enable-mfa-for-existing-users.md)の順番で行います。ツールは次の手順で使えます。
 
 * 手順2（MFA 登録用ポリシーを付ける）: `allow-mfa-registration` で付けられます
 * 手順5（MFA なしで署名できないようにする）: `require-mfa` で行い、`check` で確かめます
@@ -331,7 +331,7 @@ module "nsuite_signers" {
 | --- | --- |
 | 署名者を発行する | `signers` に足して `terraform apply` し、出力 `onboard_commands` のコマンドで `onboard` を実行する（IAM ユーザーと `NsuiteKmsSign` は「変更なし」になり、アクセスキーと MFA 登録用ポリシーだけが作られます。シークレットは `--secret-file` のファイルに書き出されます） |
 | 鍵を足す・外す | `key_arns` を書き換えて `terraform apply` |
-| MFA 必須に切り替える | [MFA への切り替え](enable-mfa-for-existing-users.md)の手順4まで済ませ、`require-mfa --dry-run` で判定を確かめる。`require_mfa = true` にして `terraform apply` し、`require-mfa` を実行し直す（MFA 登録用ポリシーを外し、判定を確かめます） |
+| MFA 必須に切り替える | [MFA への切り替え](../enable-mfa-for-existing-users.md)の手順4まで済ませ、`require-mfa --dry-run` で判定を確かめる。`require_mfa = true` にして `terraform apply` し、`require-mfa` を実行し直す（MFA 登録用ポリシーを外し、判定を確かめます） |
 | 署名者を外す | `signers` から消して `terraform apply` |
 
 {% hint style="danger" %}

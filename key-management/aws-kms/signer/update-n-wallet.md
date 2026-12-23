@@ -14,19 +14,19 @@ N Walletは、自動でアップデートされるため、基本的には手動
 
 ① Chromeの画面右上のアイコンをクリックし、メニューを表示
 
-<figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.06.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.06.png" alt=""><figcaption></figcaption></figure>
 
 ② 表示されたメニューの「設定」をクリック
 
-<figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.12.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.12.png" alt=""><figcaption></figcaption></figure>
 
 ③ Chromeの拡張機能の管理画面で、「デベロッパーモード」をオンに変更
 
-<figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.53.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/スクリーンショット 2023-08-29 19.03.53.png" alt=""><figcaption></figcaption></figure>
 
 ④ 「デベロッパーモード」をオンにすると表示される「更新」ボタンをクリック
 
-<figure><img src="../../.gitbook/assets/スクリーンショット 2023-08-29 19.04.04.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/スクリーンショット 2023-08-29 19.04.04.png" alt=""><figcaption></figcaption></figure>
 
 
 

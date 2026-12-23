@@ -17,25 +17,25 @@ description: 登録済みの N Wallet・N Suite モバイルアプリに AWS KMS
 
 ホーム画面の右上のアイコンをクリックすると、②のようにアカウント一覧が表示されます。
 
-<figure><img src="../../.gitbook/assets/n-wallet-home-mfa-warning.png" alt="ホーム画面の上部。右上にアカウントのアイコンがある" width="357"><figcaption><p>ホーム画面の上部（MFA なしで署名できる N Cloud Key があると、このように警告が表示されます）</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-home-mfa-warning.png" alt="ホーム画面の上部。右上にアカウントのアイコンがある" width="357"><figcaption><p>ホーム画面の上部（MFA なしで署名できる N Cloud Key があると、このように警告が表示されます）</p></figcaption></figure>
 
 **②「N Cloud Key 管理」をクリック**
 
-<figure><img src="../../.gitbook/assets/n-wallet-accounts-list.png" alt="アカウント一覧" width="357"><figcaption><p>アカウント一覧（画像のアドレスは架空の値です）</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-accounts-list.png" alt="アカウント一覧" width="357"><figcaption><p>アカウント一覧（画像のアドレスは架空の値です）</p></figcaption></figure>
 
 **③「N Cloud Key 追加」をクリック**
 
-<figure><img src="../../.gitbook/assets/n-wallet-n-cloud-key-list-mfa-status.png" alt="N Cloud Key 管理の一覧と N Cloud Key 追加" width="357"><figcaption><p>「N Cloud Key 管理」</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-n-cloud-key-list-mfa-status.png" alt="N Cloud Key 管理の一覧と N Cloud Key 追加" width="357"><figcaption><p>「N Cloud Key 管理」</p></figcaption></figure>
 
 **④「Amazon Web Services」を選択する**
 
-<figure><img src="../../.gitbook/assets/n-wallet-n-cloud-key-add-type-select.png" alt="タイプ選択。Amazon Web Services とハードウェアウォレット" width="357"><figcaption><p>「タイプ選択」</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-n-cloud-key-add-type-select.png" alt="タイプ選択。Amazon Web Services とハードウェアウォレット" width="357"><figcaption><p>「タイプ選択」</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="モバイルアプリ" %}
 ドロワーの「秘密鍵管理」→「その他」タブ →「AWS アクセスキーを追加」をタップします。
 
-<figure><img src="../../.gitbook/assets/mobile-kms-mfa-key-list-status.png" alt="秘密鍵管理のその他タブ。アクセスキーの一覧と AWS アクセスキーを追加" width="300"><figcaption><p>「秘密鍵管理」の「その他」タブ</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/mobile-kms-mfa-key-list-status.png" alt="秘密鍵管理のその他タブ。アクセスキーの一覧と AWS アクセスキーを追加" width="300"><figcaption><p>「秘密鍵管理」の「その他」タブ</p></figcaption></figure>
 {% endtab %}
 {% endtabs %}
 
@@ -49,13 +49,13 @@ AWS KMS に鍵を追加した場合などは、アクセスキーごとにアド
 {% tab title="N Wallet" %}
 **①「N Cloud Key 管理」で、更新する N Cloud Key の右側の「･･･」から「アドレスのリストを更新」を選択**
 
-<figure><img src="../../.gitbook/assets/n-wallet-n-cloud-key-menu.png" alt="N Cloud Key のメニュー。アドレスのリストを更新、名前設定、MFA 設定、別の環境で使う、削除" width="357"><figcaption><p>N Cloud Key のメニュー</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-n-cloud-key-menu.png" alt="N Cloud Key のメニュー。アドレスのリストを更新、名前設定、MFA 設定、別の環境で使う、削除" width="357"><figcaption><p>N Cloud Key のメニュー</p></figcaption></figure>
 
 **②「鍵を選択」画面で「アドレスを取得」をクリック**
 
 その N Cloud Key だけの「鍵を選択」画面が開きます。
 
-<figure><img src="../../.gitbook/assets/n-wallet-kms-key-selection-refresh.png" alt="アドレスのリストを更新で開く鍵を選択画面" width="357"><figcaption><p>「アドレスのリストを更新」で開く「鍵を選択」画面</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/n-wallet-kms-key-selection-refresh.png" alt="アドレスのリストを更新で開く鍵を選択画面" width="357"><figcaption><p>「アドレスのリストを更新」で開く「鍵を選択」画面</p></figcaption></figure>
 
 **③ 使う鍵を選んで「保存」をクリック**
 

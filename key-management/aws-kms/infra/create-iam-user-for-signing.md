@@ -1,4 +1,4 @@
-# IAMユーザーの作成：秘密鍵の署名権限ユーザーを作成する手順
+# IAMユーザーの作成
 
 {% hint style="warning" %}
 IAMユーザーとは？
@@ -18,47 +18,47 @@ IAMユーザーとは、AWS KMSで作成した秘密鍵にアクセスするた�
 
 * 「Add users」をクリック
 
-![](<../../.gitbook/assets/Screen Shot 2021-12-10 at 18.45.03.png>)
+![](<../../../.gitbook/assets/Screen Shot 2021-12-10 at 18.45.03.png>)
 
 * 「User name」に任意の名前を入力し、「Next」をクリック
 
-<figure><img src="../../.gitbook/assets/image (23).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (23).png" alt=""><figcaption></figcaption></figure>
 
 ## 2. IAM ユーザーをIAM ポリシーに紐づける
 
 * 「Attach existing policies directly」を選択し、「IAM ポリシーの作成」で作成したIAM ポリシーにチェックを入れ、「Next」をクリック
 
-<figure><img src="../../.gitbook/assets/image (24).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (24).png" alt=""><figcaption></figcaption></figure>
 
 * 「Create user」をクリック (Tagは任意)
 
-<figure><img src="../../.gitbook/assets/image (25).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (25).png" alt=""><figcaption></figcaption></figure>
 
 ## 3. IAMユーザーに対する認証情報を発行する
 
 * IAMユーザーの一覧に画面が遷移するので、作成したIAM ユーザーを開く
 
-<figure><img src="../../.gitbook/assets/image (10).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (10).png" alt=""><figcaption></figcaption></figure>
 
 * Security credentials をクリック
 
-<figure><img src="../../.gitbook/assets/image (11).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (11).png" alt=""><figcaption></figcaption></figure>
 
 * 下にスクロールし、Access keys内のCreate access keyをクリック
 
-<figure><img src="../../.gitbook/assets/image (12).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (12).png" alt=""><figcaption></figcaption></figure>
 
 * Application running outside AWSを選択し「Next」をクリック
 
-<figure><img src="../../.gitbook/assets/image (13).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (13).png" alt=""><figcaption></figcaption></figure>
 
 * Create access keyをクリック
 
-<figure><img src="../../.gitbook/assets/image (14).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (14).png" alt=""><figcaption></figcaption></figure>
 
 * Access key createdと表示されれば成功です。次章のN Walletの初期設定で使用しますので、Access key / Secret access keyをセキュアな環境に控えて下さい。
 
-<figure><img src="../../.gitbook/assets/image (15).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (15).png" alt=""><figcaption></figcaption></figure>
 
 {% hint style="danger" %}
 ※ この画面を閉じると `Secret access key` は二度と確認できなくなるため、忘れずに情報を控えてください
@@ -138,7 +138,7 @@ aws iam put-user-policy --user-name <ユーザー名> \
 
 ## 5. 署名する人にアクセスキーを渡す
 
-署名する人に、期限内に [アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)を行ってもらいます。
+署名する人に、期限内に [アクセスキーを登録する](../signer/register-aws-kms-address-in-n-wallet.md)を行ってもらいます。
 
 {% hint style="info" %}
 複数人で使う場合は、一人ずつ IAM ユーザーを作るのがおすすめです（[複数人で使う場合](multiple-signers.md)）。
@@ -146,13 +146,13 @@ aws iam put-user-policy --user-name <ユーザー名> \
 
 ## アクセスキーを止める・作り直す
 
-署名する人が抜けたとき、PC をなくしたとき、アクセスキーや[別の環境で使う](use-on-another-pc.md)が漏れたおそれがあるときに行います。
+署名する人が抜けたとき、PC をなくしたとき、アクセスキーや[別の環境で使う](../signer/use-on-another-pc.md)が漏れたおそれがあるときに行います。
 
 ### その人専用の IAM ユーザーの場合
 
 1. IAM ユーザーを開き、「Security credentials」→「Access keys」で、そのアクセスキーの「Actions」→「Deactivate」をクリックする
 2. 抜ける人の場合は、「Multi-factor authentication (MFA)」の MFA デバイスも「Remove」で外す
-3. 引き続き使う場合（PC をなくしたなど）は、手順3で新しいアクセスキーを作って渡す。署名する人は、新しい PC で[アクセスキーを登録する](register-aws-kms-address-in-n-wallet.md)を行い、MFA は「ほかの PC・ブラウザで使っている（ARN を入力）」を選ぶ
+3. 引き続き使う場合（PC をなくしたなど）は、手順3で新しいアクセスキーを作って渡す。署名する人は、新しい PC で[アクセスキーを登録する](../signer/register-aws-kms-address-in-n-wallet.md)を行い、MFA は「ほかの PC・ブラウザで使っている（ARN を入力）」を選ぶ
 
 ### 同じ IAM ユーザーを複数人で共有している場合
 

@@ -34,7 +34,7 @@ MetaMaskがインストールされている場合は、新しくGoogle Chrome�
 
 ② 「Chrome に追加」ボタンをクリック
 
-![](<../../.gitbook/assets/Screen Shot 2022-02-10 at 14.54.44.png>)
+![](<../../../.gitbook/assets/Screen Shot 2022-02-10 at 14.54.44.png>)
 
 N Wallet は自動で更新されます。すぐに新しい版を使いたい場合は、[N Walletの手動アップデート](update-n-wallet.md)を行ってください。
 {% endtab %}
@@ -45,6 +45,6 @@ App Store または Google Play から、N Suite アプリをインストール�
 * Apple：[https://apps.apple.com/us/app/n-suite-app/id6451965451](https://apps.apple.com/us/app/n-suite-app/id6451965451)
 * Android：[https://play.google.com/store/apps/details?id=io.nsuite.app](https://play.google.com/store/apps/details?id=io.nsuite.app)
 
-MFA を使うには、v1.4.9 以降が必要です。インストール済みの場合は、ストアから最新版に更新してください。ログイン方法などは、[スマートフォンアプリについて](../../mobile/mobile-app.md)を見てください。
+MFA を使うには、v1.4.9 以降が必要です。インストール済みの場合は、ストアから最新版に更新してください。ログイン方法などは、[スマートフォンアプリについて](../../../mobile/mobile-app.md)を見てください。
 {% endtab %}
 {% endtabs %}
