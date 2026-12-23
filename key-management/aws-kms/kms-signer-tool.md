@@ -1,8 +1,8 @@
 ---
-description: 署名者の IAM ユーザーを MFA 必須で発行し、既に使っている署名者を MFA 必須に切り替え、MFA なしで署名できる経路が残っていないかを確かめるツール（kms-mfa）の使い方です。
+description: 署名者の IAM ユーザーを MFA 必須で発行し、既に使っている署名者を MFA 必須に切り替え、MFA なしで署名できる経路が残っていないかを確かめるツール（kms-signer）の使い方です。
 ---
 
-# MFA の設定をツールで行う（kms-mfa）
+# MFA の設定をツールで行う（kms-signer）
 
 {% hint style="warning" %}
 本手順の対象者：\
@@ -29,16 +29,16 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 
    <figure><img src="../../.gitbook/assets/kms-mfa-01-open-cloudshell.png" alt="AWS コンソール上部の CloudShell のアイコン"><figcaption></figcaption></figure>
 
-2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-mfa-v<版>`）を選び、次を実行する
+2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-signer-v<版>`）を選び、次を実行する
 
    ```bash
-   TAG=kms-mfa-v2.4.0
-   curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_mfa.py"
+   TAG=kms-signer-v3.0.0
+   curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_signer.py"
    ```
 3. 次を実行し、版が表示されることを確かめる
 
    ```bash
-   python3 nsuite_kms_mfa.py --version
+   python3 nsuite_kms_signer.py --version
    ```
 
 {% hint style="info" %}
@@ -112,14 +112,14 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成（ツール kms-key）](kms-
 1. 作るものを確かめる
 
    ```bash
-   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-address <鍵のアドレス 0x…> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --dry-run
+   python3 nsuite_kms_signer.py onboard --user <ユーザー名> --key-address <鍵のアドレス 0x…> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --dry-run
    ```
 
    最後に「次はこれを貼って実行してください」と、`--dry-run` を外した実行用のコマンド（鍵は ARN に直したもの）が表示されます。
 2. 実行する（確認のプロンプトで `y` を入力します）。手順1で表示されたコマンドをそのまま貼れます。期限は実行した時刻から数えるので、署名する人が登録できるタイミングに合わせて実行します
 
    ```bash
-   python3 nsuite_kms_mfa.py onboard --user <ユーザー名> --key-address <鍵のアドレス 0x…> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --registration-hours 1
+   python3 nsuite_kms_signer.py onboard --user <ユーザー名> --key-address <鍵のアドレス 0x…> --secret-file ~/nsuite-<ユーザー名>-access-key.txt --registration-hours 1
    ```
 
    他社に渡して7日以内に登録してもらう場合は、`--registration-hours 168` にします。
@@ -165,7 +165,7 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成（ツール kms-key）](kms-
 * 署名する人から「MFA デバイスを登録する権限がありません。」と連絡があり、`onboard` で付けた期限が切れていたとき
 
 ```bash
-python3 nsuite_kms_mfa.py allow-mfa-registration --user <ユーザー名> --hours 1
+python3 nsuite_kms_signer.py allow-mfa-registration --user <ユーザー名> --hours 1
 ```
 
 {% hint style="info" %}
@@ -177,7 +177,7 @@ python3 nsuite_kms_mfa.py allow-mfa-registration --user <ユーザー名> --hour
 署名者に MFA の条件を付けた後に実行します。読み取り専用で、何も変更しません。
 
 ```bash
-python3 nsuite_kms_mfa.py check --user <ユーザー名> --key-address <鍵のアドレス 0x…>
+python3 nsuite_kms_signer.py check --user <ユーザー名> --key-address <鍵のアドレス 0x…>
 ```
 
 指定した鍵だけを確かめます（複数指定できます。指定のしかたは「2. 新しい署名者を発行する」の「鍵の指定のしかた」と同じです）。N Wallet で使う鍵はすべて指定してください（N Wallet の警告は1つ目の鍵でしか確かめないため、ほかの鍵で MFA なしで署名できても警告が出ません。移行用のコードは、すべての鍵で確かめてから作ります）。`require-mfa` の後は拒否がすべての鍵に掛かるので、指定した鍵の結果がほかの鍵にも当てはまります。
@@ -230,7 +230,7 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
 1. 適用する前と後の判定を確かめる（何も変更しません）
 
    ```bash
-   python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-address <鍵のアドレス 0x…> --dry-run
+   python3 nsuite_kms_signer.py require-mfa --user <ユーザー名> --key-address <鍵のアドレス 0x…> --dry-run
    ```
 
    <figure><img src="../../.gitbook/assets/kms-mfa-04-require-mfa-dry-run.png" alt="require-mfa --dry-run の表示。いまと適用後の判定が並ぶ"><figcaption></figcaption></figure>
@@ -239,7 +239,7 @@ MFA なしで「許可」になっている操作があるか、`!` や `✗` �
 2. 実行する（確認のプロンプトで `y` を入力します）
 
    ```bash
-   python3 nsuite_kms_mfa.py require-mfa --user <ユーザー名> --key-address <鍵のアドレス 0x…>
+   python3 nsuite_kms_signer.py require-mfa --user <ユーザー名> --key-address <鍵のアドレス 0x…>
    ```
 
    <figure><img src="../../.gitbook/assets/kms-mfa-05-require-mfa-apply.png" alt="require-mfa を実行した表示。元に戻すコマンドと check のコマンドが出る"><figcaption></figcaption></figure>
@@ -310,7 +310,7 @@ IAM を Terraform で管理している場合は、署名者（IAM ユーザー�
 
 ```hcl
 module "nsuite_signers" {
-  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.4.0"
+  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-signer/terraform?ref=kms-signer-v3.0.0"
 
   signers = {
     "signer-a" = {
@@ -339,9 +339,9 @@ module "nsuite_signers" {
 {% endhint %}
 
 {% hint style="info" %}
-* `ref` の版（`kms-mfa-v<版>`）は、使うツールの版と同じにしてください。違うとポリシーの文面が食い違い、ツールが止まります。
+* `ref` の版（`kms-signer-v<版>`）は、使うツールの版と同じにしてください。違うとポリシーの文面が食い違い、ツールが止まります。
 * Terraform 1.3 以上、AWS プロバイダー（`hashicorp/aws`）5.44 以上が必要です。
-* 既に使っている署名者を Terraform に取り込む方法など、詳しくは[モジュールの説明](https://github.com/nsuiteio/nsuite-aws-setup/blob/main/kms-mfa/terraform/README.md)を見てください。
+* 既に使っている署名者を Terraform に取り込む方法など、詳しくは[モジュールの説明](https://github.com/nsuiteio/nsuite-aws-setup/blob/main/kms-signer/terraform/README.md)を見てください。
 {% endhint %}
 
 ## 手元の PC で使う場合
@@ -349,7 +349,7 @@ module "nsuite_signers" {
 手元の PC では、AWS CLI のプロファイルを `--profile` で指定します。プロファイルを取り違えると別のアカウントに IAM ユーザーやアクセスキーを作ってしまうため、`--account-id` も付けてください。
 
 ```bash
-python3 nsuite_kms_mfa.py --profile <プロファイル名> --account-id <12桁のアカウント ID> --region ap-northeast-1 check --user <ユーザー名> --key-address <アドレス>
+python3 nsuite_kms_signer.py --profile <プロファイル名> --account-id <12桁のアカウント ID> --region ap-northeast-1 check --user <ユーザー名> --key-address <アドレス>
 ```
 
 | オプション | 意味 |
@@ -367,7 +367,7 @@ AI のエージェント（Claude Code など）に実行させることもで�
 
 * まず `--dry-run` を付けて実行させ、表示された内容を人が確かめてから、`--yes` を付けて実行させてください。
 * 新しいアクセスキーを作る `onboard` の本実行（`--dry-run` を外した実行）は、エージェントがシークレットのファイルを読めない設定にしていない限り、管理者が自分で実行してください（上記「2. 新しい署名者を発行する」）。
-* 手順と注意は `python3 nsuite_kms_mfa.py --help` にも書いてあります。
+* 手順と注意は `python3 nsuite_kms_signer.py --help` にも書いてあります。
 
 ## 実行に必要な権限
 

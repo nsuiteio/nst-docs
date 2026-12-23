@@ -41,7 +41,7 @@
     * [IAMポリシーの作成：秘密鍵の署名権限を作成する手順](key-management/aws-kms/create-iam-policy-for-signing.md)
     * [IAMユーザーの作成：秘密鍵の署名権限ユーザーを作成する手順](key-management/aws-kms/create-iam-user-for-signing.md)
     * [複数人で使う場合](key-management/aws-kms/multiple-signers.md)
-    * [MFA の設定をツールで行う（kms-mfa）](key-management/aws-kms/kms-mfa-tool.md)
+    * [MFA の設定をツールで行う（kms-signer）](key-management/aws-kms/kms-signer-tool.md)
     * [アプリを用意する](key-management/aws-kms/install-n-wallet.md)
     * [アクセスキーを登録する](key-management/aws-kms/register-aws-kms-address-in-n-wallet.md)
     * [アドレスを追加・更新する](key-management/aws-kms/add-address-to-n-wallet.md)

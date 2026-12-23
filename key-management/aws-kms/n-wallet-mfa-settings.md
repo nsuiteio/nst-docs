@@ -117,7 +117,7 @@ MFA なしで署名できるアクセスキーがあると、アプリは警告�
 | 一覧の表示 | 理由 | 対応 |
 | --- | --- | --- |
 | 「MFA 設定済み」が無い | MFA を設定していません | 「MFA 設定」で MFA を設定してください（このページの手順） |
-| 「MFA 設定済み」がある | アプリでは MFA を設定していますが、AWS の設定で MFA なしでも署名できる状態です | インフラ担当に、MFA なしの署名を塞いでもらってください（[IAMポリシーの作成](create-iam-policy-for-signing.md)の手順9・10。原因はツールの [`check`](kms-mfa-tool.md) で分かります） |
+| 「MFA 設定済み」がある | アプリでは MFA を設定していますが、AWS の設定で MFA なしでも署名できる状態です | インフラ担当に、MFA なしの署名を塞いでもらってください（[IAMポリシーの作成](create-iam-policy-for-signing.md)の手順9・10。原因はツールの [`check`](kms-signer-tool.md) で分かります） |
 
 {% hint style="info" %}
 アプリは、一覧を開いたときなどに、MFA なしでの署名が AWS に拒否されるかを確かめています（実際には署名しません）。インフラ担当が AWS の設定を直した後は、次に画面を開いたときに、確かめ直した結果が表示されます。
@@ -132,7 +132,7 @@ MFA なしで署名できるアクセスキーがあると、アプリは警告�
 1. **署名する人**: インフラ担当に連絡する
 2. **インフラ担当**: IAM コンソールで、その IAM ユーザーの「Security credentials」→「Multi-factor authentication (MFA)」から、使えなくなった MFA デバイスを選んで「Remove」をクリックする
 3. **インフラ担当**: 次のどちらかを行う
-   * その IAM ユーザーの MFA デバイスが0台になった: [期限付きの MFA 登録用ポリシー](create-iam-user-for-signing.md)を付け直す（ツールなら [`allow-mfa-registration`](kms-mfa-tool.md)）
+   * その IAM ユーザーの MFA デバイスが0台になった: [期限付きの MFA 登録用ポリシー](create-iam-user-for-signing.md)を付け直す（ツールなら [`allow-mfa-registration`](kms-signer-tool.md)）
    * ほかの人の MFA デバイスが残っている: 「Assign MFA device」で新しいスマホを登録し、ARN を伝える（[複数人で使う場合](multiple-signers.md)）
 4. **署名する人**: 「MFA 設定」で、手順3の1つ目なら「新しく登録する」、2つ目なら「ARN を入力する」で設定する。同じアクセスキーをほかの PC・ブラウザやモバイルアプリでも使っている場合は、そちらでも「ARN を入力」で新しい ARN を設定する
 

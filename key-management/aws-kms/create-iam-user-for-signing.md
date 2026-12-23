@@ -11,7 +11,7 @@ IAMユーザーとは、AWS KMSで作成した秘密鍵にアクセスするた�
 {% endhint %}
 
 {% hint style="info" %}
-このページの手順1〜4と[IAMポリシーの作成](create-iam-policy-for-signing.md)は、AWS CloudShell でコマンドを1つ実行してまとめて行うこともできます（[MFA の設定をツールで行う（kms-mfa）](kms-mfa-tool.md)の `onboard`）。IAM を Terraform で管理している場合は、Terraform のモジュールで宣言することもできます（同じページの「Terraform で署名者を管理する場合」）。
+このページの手順1〜4と[IAMポリシーの作成](create-iam-policy-for-signing.md)は、AWS CloudShell でコマンドを1つ実行してまとめて行うこともできます（[MFA の設定をツールで行う（kms-signer）](kms-signer-tool.md)の `onboard`）。IAM を Terraform で管理している場合は、Terraform のモジュールで宣言することもできます（同じページの「Terraform で署名者を管理する場合」）。
 {% endhint %}
 
 ## 1. IAM ユーザーを作成する

@@ -211,3 +211,4 @@ redirects:
   'sumtofondeno/mobile': 'mobile/README.md'
   'sumtofondeno/mobile/mobile-app': 'mobile/mobile-app.md'
   'sumtofondeno/mobile/mobile-ui-requests': 'mobile/mobile-ui-requests.md'
+  'key-management/aws-kms/kms-mfa-tool': 'key-management/aws-kms/kms-signer-tool.md'
