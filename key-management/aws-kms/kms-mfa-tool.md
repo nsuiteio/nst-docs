@@ -32,7 +32,7 @@ IAMユーザーとアクセスキーを発行するAWSの管理者（インフ�
 2. [Releases](https://github.com/nsuiteio/nsuite-aws-setup/releases) から使う版（タグ `kms-mfa-v<版>`）を選び、次を実行する
 
    ```bash
-   TAG=kms-mfa-v2.2.0
+   TAG=kms-mfa-v2.3.0
    curl -fsSLO "https://github.com/nsuiteio/nsuite-aws-setup/releases/download/$TAG/nsuite_kms_mfa.py"
    ```
 3. 次を実行し、版が表示されることを確かめる
@@ -55,7 +55,7 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成（ツール kms-key）](kms-
 
 ### 鍵の指定のしかた
 
-鍵は、次のどれかで指定します（どれか1つ以上。複数指定できます）。ARN をコンソールで探さなくても、鍵を作ったときに表示されたアドレスで指定できます。
+鍵は、次のどれかで指定します（複数指定できます）。ARN をコンソールで探さなくても、鍵を作ったときに表示されたアドレスで指定できます。どれも付けなければ、一覧から番号で選べます（下記）。
 
 | オプション | 指定するもの |
 | --- | --- |
@@ -65,6 +65,23 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成（ツール kms-key）](kms-
 
 アドレスと別名は、いまのリージョン（CloudShell なら開いているリージョン）で探し、`鍵: <指定したもの> → <ARN>` と表示してから使います。見つからない場合は、CloudShell のリージョンが鍵を作ったリージョンと合っているかを確かめてください。
 
+#### 一覧から選ぶ
+
+鍵のオプションを付けずに実行すると、いまのリージョンにある N Suite の鍵（署名用で有効なもの）が新しい順に表示されます。使う鍵の番号を入力します。
+
+```
+このリージョンにある N Suite の鍵（署名用・有効なもの。新しい順）:
+  1) 0x8385AE71BC9aA60EbFA288C2128b41743e160817  作成: 2026-11-02
+     タグ: 用途=出金
+     別名: sales-demo
+使う鍵の番号を入力してください（複数はカンマ区切り、空で中止）:
+```
+
+* 複数の鍵を使う場合は `1,3` のようにカンマで区切ります。何も入力せずに Enter を押すと中止します。
+* 説明欄・タグ・ほかの別名は、ある場合だけ表示されます。鍵が多い場合は、鍵にタグを付けておくと見分けやすくなります（[kms-key](kms-key-tool.md) の `create --tag` か `add-tags`）。
+* 同じアドレスの別名が複数の鍵にある場合は、注意と ARN が表示されます。ARN を確かめてから選んでください。
+* `--yes` を付けたときと、対話できないとき（AI のエージェントから実行した場合など）は、鍵を選ばずに候補を `--key-address <アドレス>` の形で表示して止まります。使う鍵を指定して実行し直してください。
+
 ### オプション
 
 `onboard` に指定するオプションは次のとおりです。
@@ -72,7 +89,7 @@ KMS の鍵は、先に[AWS KMSの秘密鍵の作成（ツール kms-key）](kms-
 | オプション | 内容 |
 | --- | --- |
 | `--user` | 署名する人の IAM ユーザー名（必須） |
-| `--key-address`・`--key-alias`・`--key-arn` | 署名に使ってよい KMS の鍵（どれか1つ以上必須。複数指定できます。上記「鍵の指定のしかた」） |
+| `--key-address`・`--key-alias`・`--key-arn` | 署名に使ってよい KMS の鍵（複数指定できます。付けなければ一覧から選びます。上記「鍵の指定のしかた」） |
 | `--secret-file` | アクセスキーのシークレットを書き出すファイル（新しいアクセスキーを作るときは必須） |
 | `--registration-hours` | 署名する人が MFA を登録できる期限。今から何時間かを指定します（省略すると1時間、最長168時間 = 7日） |
 | `--path` | 新しく作る IAM ユーザーのパス（例: `/sales/`。省略可） |
@@ -293,7 +310,7 @@ IAM を Terraform で管理している場合は、署名者（IAM ユーザー�
 
 ```hcl
 module "nsuite_signers" {
-  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.2.0"
+  source = "git::https://github.com/nsuiteio/nsuite-aws-setup.git//kms-mfa/terraform?ref=kms-mfa-v2.3.0"
 
   signers = {
     "signer-a" = {
@@ -336,4 +353,4 @@ module "nsuite_signers" {
 | `allow-mfa-registration` | `iam:GetUser`、`iam:ListMFADevices`、`iam:PutUserPolicy` |
 | `require-mfa` | `kms:DescribeKey`、`iam:GetUser`、`iam:ListMFADevices`、`iam:GetUserPolicy`、`iam:PutUserPolicy`、`iam:DeleteUserPolicy`、`iam:SimulatePrincipalPolicy`、`kms:GetKeyPolicy`、`kms:ListGrants` |
 
-鍵を `--key-address` で指定する場合は `kms:ListAliases` と `kms:DescribeKey`、`--key-alias` で指定する場合は `kms:DescribeKey` も必要です。
+鍵を `--key-address` で指定する場合は `kms:ListAliases` と `kms:DescribeKey`、`--key-alias` で指定する場合は `kms:DescribeKey` も必要です。一覧から選ぶ場合は `kms:ListAliases` と `kms:DescribeKey`、タグの表示に `kms:ListResourceTags` が必要です（タグを読めなくても選べます）。
