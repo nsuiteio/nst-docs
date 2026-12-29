@@ -28,6 +28,7 @@
     * [MPCの有効化](key-management/mpc/enable-mpc.md)
     * [MPC署名権の付与](key-management/mpc/grant-mpc-signing-permission.md)
     * [MPCのアドレス作成](key-management/mpc/create-mpc-address.md)
+    * [MPCの運用ガイド](key-management/mpc/operation-guide.md)
   * [マルチシグウォレット](key-management/multisig-wallet/README.md)
     * [マルチシグウォレットの概要](key-management/multisig-wallet/overview.md)
     * [マルチシグウォレット：初期設定の手順](key-management/multisig-wallet/initial-setup.md)
